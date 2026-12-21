@@ -689,7 +689,7 @@ func ask(value: String) -> void:
 	pending_question=q
 	collect_story(q)
 	conversations.append({"role":"user","text":q,"source":"玩家提問"})
-	if live:
+	if live and not OS.has_feature("web"):
 		busy=true
 		var history: Array=[]
 		for item in conversations.slice(0,-1):history.append({"role":item.role,"content":item.text})
@@ -789,11 +789,17 @@ func show_settings() -> void:
 	overlay="settings"
 	var p=popup("值班設定")
 	text(p,"對話模式",Vector2(220,196),800,20,GOLD)
-	text(p,"離線模式使用預設回答。AI 模式需啟動本機代理並設定金鑰。\n連線失敗會標示離線備援，不影響調查及結算。",Vector2(220,237),810,18)
-	var off=button(p,"● 離線模式" if not live else "離線模式",Rect2(220,327,405,48),func(): live=false; show_settings())
-	var on=button(p,"● AI 模式" if live else "AI 模式",Rect2(655,327,405,48),func(): live=true; show_settings())
-	off.disabled=busy
-	on.disabled=busy
+	if OS.has_feature("web"):
+		live=false
+		text(p,"網頁版使用離線預設對話，不需要 API 或金鑰。\n可詢問來意、心情與故事線索；不連接 AI 服務。",Vector2(220,237),810,18)
+		var off=button(p,"● 離線對話模式",Rect2(220,327,840,48),func(): pass)
+		off.disabled=true
+	else:
+		text(p,"離線模式使用預設回答。AI 模式需啟動本機代理並設定金鑰。\n連線失敗會標示離線備援，不影響調查及結算。",Vector2(220,237),810,18)
+		var off=button(p,"● 離線模式" if not live else "離線模式",Rect2(220,327,405,48),func(): live=false; show_settings())
+		var on=button(p,"● AI 模式" if live else "AI 模式",Rect2(655,327,405,48),func(): live=true; show_settings())
+		off.disabled=busy
+		on.disabled=busy
 	button(p,"聲音：關" if muted else "聲音：開",Rect2(220,410,405,48),toggle_sound)
 	text(p,"WASD／方向鍵移動，靠近後按 E。\n櫃檯中點物件調查；Esc 關閉內容或回到大廳。\n分數、安全值與身分只在天亮時顯示。",Vector2(220,493),810,19,MUTED)
 
@@ -992,6 +998,12 @@ func export_data() -> Dictionary:
 		"ending":Cases.ending(all_records()) if nights.size()==Progression.events().size() else "尚未完成"}
 
 func export_log() -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.download_buffer(JSON.stringify(export_data(),"  ").to_utf8_buffer(),"night_record_v6.json","application/json")
+		overlay="export"
+		var panel=popup("下載本局紀錄")
+		text(panel,"已向瀏覽器提出下載要求：night_record_v6.json\n若沒有出現，請檢查瀏覽器的下載權限。",Vector2(220,232),820,20)
+		return
 	var path="user://night_record_v6.json"
 	var f=FileAccess.open(path,FileAccess.WRITE)
 	if f:

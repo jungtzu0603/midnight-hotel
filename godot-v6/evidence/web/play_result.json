@@ -1,0 +1,16 @@
+{
+  "errors": [],
+  "requests": [
+    "http://127.0.0.1:8768/v6/",
+    "http://127.0.0.1:8768/v6/index.png",
+    "http://127.0.0.1:8768/v6/index.js",
+    "http://127.0.0.1:8768/v6/index.wasm",
+    "http://127.0.0.1:8768/v6/index.pck",
+    "http://127.0.0.1:8768/v6/index.icon.png",
+    "blob:http://127.0.0.1:8768/31cdecc9-ea9b-40a8-88e4-5b5ca7d68ac3",
+    "blob:http://127.0.0.1:8768/31cdecc9-ea9b-40a8-88e4-5b5ca7d68ac3"
+  ],
+  "nightCount": 1,
+  "guests": 5,
+  "download": "night_record_v6.json"
+}
