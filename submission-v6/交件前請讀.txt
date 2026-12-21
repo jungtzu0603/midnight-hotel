@@ -19,7 +19,9 @@
    建議截取這段對話中「故事串接與排版需求」及對應完成回覆；遮住無關私人內容，不要重製假介面。
 3. 由組員讀過並確認 AI 協作說明與關鍵程式邏輯；可按自己的實際理解補上說明，勿把未做過的事寫成親身經驗。
 4. 若以補交格式繳交，另外補學校與原作業週次，標題依教師格式填寫。本檔使用一般期末專案報告格式。
-5. 若需分享連結，先上傳並確認老師可下載；目前只有本機檔案，沒有可宣稱已公開的 GitHub 或雲端網址。
+5. GitHub 原始碼：https://github.com/jungtzu0603/midnight-hotel/tree/main/godot-v6
+   最新交付下載：https://github.com/jungtzu0603/midnight-hotel/releases/tag/v6.0.0
+   原 GitHub Pages 網頁是早期作品，交件請指向上述 v6 原始碼與 Release。
 
 程式需另附兩包
 上一層 outputs/MidnightHotel_v6_Mac.zip：Mac 執行包。
