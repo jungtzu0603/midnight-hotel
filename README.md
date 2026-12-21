@@ -7,10 +7,10 @@
 **[v6 遊戲、原始碼、報告、簡報與 Demo 下載](https://github.com/jungtzu0603/midnight-hotel/releases/tag/v6.0.0)**
 
 - `MidnightHotel_v6_Mac.zip`：Mac 遊戲包；解壓後執行「開始遊戲.command」。
-- `MidnightHotel_v6_原始碼.zip`：完整原始碼、Python 代理、測試與驗證證據。請與 Mac 包一起繳交。
-- `午夜旅館_v6_專案報告.docx`、`午夜旅館_v6_成果簡報.pptx`：報告與可編輯簡報。
-- `午夜旅館_v6_Demo.mp4`：約 2 分 59 秒，離線模式、自動操作展示，未示範真實 AI 模型回覆。
-- 簡報與 Demo 請放在同一個資料夾，保留原始檔名，以使用簡報中的影片連結。
+- `MidnightHotel_v6_Source.zip`：完整原始碼、Python 代理、測試與驗證證據。請與 Mac 包一起繳交。
+- `MidnightHotel_v6_Submission.zip`：完整交件資料，包含報告、可編輯簡報、Demo、字幕及附件，保留中文原始檔名。
+- `MidnightHotel_v6_Demo.mp4`：約 2 分 59 秒，離線模式、自動操作展示，未示範真實 AI 模型回覆。
+- 建議解壓交件資料 ZIP 使用簡報與影片連結。個別下載的附件採英文檔名，若要使用簡報連結，請將影片改名為 `午夜旅館_v6_Demo.mp4`。
 
 ## 最新原始碼
 
