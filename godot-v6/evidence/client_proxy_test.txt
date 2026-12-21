@@ -1,0 +1,3 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS: generated guest profile -> real localhost HTTP -> validated proxy -> mocked reply -> Godot dialogue. Intuition used locally before request; hidden fields absent. No live LLM call.

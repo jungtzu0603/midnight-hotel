@@ -1,0 +1,9 @@
+{
+  "energy_per_guest": 1.5,
+  "minimum_base_energy": 5,
+  "human_reject_coins": -5,
+  "unsupported_reject_reward": 0,
+  "intuition_miss_rate": 0.15,
+  "bell_onset_min": 2.0,
+  "bell_onset_max": 5.0
+}

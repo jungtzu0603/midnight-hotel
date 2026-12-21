@@ -1,0 +1,13 @@
+.godot/
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+*.pck
+*.zip
+*.avi
+*.mp4
+*.app/

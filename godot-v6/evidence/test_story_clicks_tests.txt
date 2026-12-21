@@ -1,0 +1,3 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS: actual viewport clicks skip opener, open fixed chat button, collect story via followup button, open/close journal, then open decision without losing progress.

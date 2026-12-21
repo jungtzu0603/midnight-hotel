@@ -1,3 +1,39 @@
+# 午夜旅館：偽人入住審查
+
+最新完整專案為 **Godot v6｜307 號房的信**。五晚接待、三項固定檢查、能量管理、升級商店、回頭客與連續故事。
+
+## 下載最新版本
+
+**[v6 遊戲、原始碼、報告、簡報與 Demo 下載](https://github.com/jungtzu0603/midnight-hotel/releases/tag/v6.0.0)**
+
+- `MidnightHotel_v6_Mac.zip`：Mac 遊戲包；解壓後執行「開始遊戲.command」。
+- `MidnightHotel_v6_原始碼.zip`：完整原始碼、Python 代理、測試與驗證證據。請與 Mac 包一起繳交。
+- `午夜旅館_v6_專案報告.docx`、`午夜旅館_v6_成果簡報.pptx`：報告與可編輯簡報。
+- `午夜旅館_v6_Demo.mp4`：約 2 分 59 秒，離線模式、自動操作展示，未示範真實 AI 模型回覆。
+- 簡報與 Demo 請放在同一個資料夾，保留原始檔名，以使用簡報中的影片連結。
+
+## 最新原始碼
+
+開啟 [godot-v6/project.godot](godot-v6/project.godot)，使用 Godot 4.5.1。
+
+- [操作說明](godot-v6/操作說明.txt)
+- [版本修改、測試結果與限制](godot-v6/docs/V6_修改與驗證.md)
+- [資料與重現](godot-v6/docs/資料與重現.md)
+- [測試程式](godot-v6/tests/)／[驗證截圖與紀錄](godot-v6/evidence/)
+- [AI 本機代理](godot-v6/server/)：可選功能；離線模式不需要 API 金鑰。
+
+![v6 櫃檯](godot-v6/evidence/23_clear_desk.png)
+
+開發過程使用生成式 AI 協作；尚未驗證真實模型、其他 Mac／視窗尺寸及玩家實際感受。Mac 包不是經 Apple 公證的正式發行版。組員 113029402 的姓名仍待補齊，課程要求的真實 Prompt／生成結果介面截圖也仍需另附。
+
+## 早期網頁版
+
+根目錄的 HTML、CSS、JavaScript 與 GitHub Pages 保留早期網頁作品，**不是 Godot v6**。最新版本請使用上方下載連結。
+
+以下保留早期版本說明：
+
+---
+
 # 午夜旅館 Midnight Hotel
 
 一款以 **溫暖復古 Q 版像素風** 呈現的奇幻櫃檯審查小遊戲。玩家調查邀請函、登記簿、旅館守則和住客線索，選擇允許或拒絕入住；直到夜班結束才揭曉答案和故事。

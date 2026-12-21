@@ -1,0 +1,47 @@
+{
+  "trace_limit": 3,
+  "return_probability": 0.5,
+  "apology_reward": 5,
+  "intuition_false_positive": 0.15,
+  "low_safety_threshold": 50,
+  "low_safety_energy_penalty": 1,
+  "traces": [
+    {
+      "id": "wet_steps",
+      "description": "入口到走廊之間，留著一串濕腳印。",
+      "cue": "footprints"
+    },
+    {
+      "id": "ajar_door",
+      "description": "走廊盡頭的房門半開著，裡面沒有聲音。",
+      "cue": "door"
+    },
+    {
+      "id": "carpet_stain",
+      "description": "地毯上的水漬，擦過之後又滲了出來。",
+      "cue": "stain"
+    },
+    {
+      "id": "extra_lamp",
+      "description": "走廊多出一盞忽明忽暗的小燈。",
+      "cue": "lamp"
+    }
+  ],
+  "return_lines": [
+    {
+      "id": "return_01",
+      "text": "我昨晚真的只是想住一晚。",
+      "followup": "昨晚我在別處等到天亮。今晚，希望你再給我一次機會。"
+    },
+    {
+      "id": "return_02",
+      "text": "又是我。今天可以重新檢查嗎？",
+      "followup": "你昨晚有你的顧慮。我願意再配合一次檢查。"
+    },
+    {
+      "id": "return_03",
+      "text": "你還記得昨天被你請出去的人嗎？",
+      "followup": "我沒有走遠。雨又下起來了，我想再試一次。"
+    }
+  ]
+}

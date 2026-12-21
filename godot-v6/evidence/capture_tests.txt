@@ -1,0 +1,19 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M4
+
+CAPTURE 01_title
+CAPTURE 02_lobby_layers
+CAPTURE 03_rules
+CAPTURE 04_desk_energy
+CAPTURE 05_inspection_energy
+CAPTURE 06_free_review
+CAPTURE 07_offline_chat
+CAPTURE 08_no_energy
+CAPTURE 09_night_summary
+CAPTURE 10_shop
+CAPTURE 11_shop_purchased
+CAPTURE 12_desk_upgraded
+CAPTURE 13_six_guests
+CAPTURE 14_campaign_ending
+CAPTURE 15_night_detail
+PASS: real export JSON round-trip includes events, guests, decisions, notes, dialogue, purchases, energy history, and data definitions.

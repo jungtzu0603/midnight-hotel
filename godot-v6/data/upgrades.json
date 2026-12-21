@@ -1,0 +1,72 @@
+[
+  {
+    "id": "battery",
+    "name": "大電池",
+    "description": "每晚能量 +1，最多三級。",
+    "price": 15,
+    "max_stacks": 3,
+    "effect_type": "add",
+    "effect_target": "energy_bonus",
+    "effect_value": 1
+  },
+  {
+    "id": "wide_mirror",
+    "name": "廣角鏡",
+    "description": "鏡面直接顯示倒影，不消耗能量。",
+    "price": 40,
+    "max_stacks": 1,
+    "effect_type": "set",
+    "effect_target": "mirror_auto",
+    "effect_value": true
+  },
+  {
+    "id": "bulb",
+    "name": "強力燈泡",
+    "description": "執行檢查燈不消耗能量。",
+    "price": 40,
+    "max_stacks": 1,
+    "effect_type": "set",
+    "effect_target": "shadow_cost",
+    "effect_value": 0
+  },
+  {
+    "id": "silent_bell",
+    "name": "靜音鈴",
+    "description": "延遲反應的觀察窗口由六秒延長至十秒；回看只保留實際觀察。",
+    "price": 10,
+    "max_stacks": 1,
+    "effect_type": "add",
+    "effect_target": "bell_duration",
+    "effect_value": 4
+  },
+  {
+    "id": "intuition",
+    "name": "直覺",
+    "description": "每晚一次，耗 1 能量。約 15% 誤報或漏報，兩種提示都不是證據。",
+    "price": 50,
+    "max_stacks": 1,
+    "effect_type": "add",
+    "effect_target": "intuition_uses",
+    "effect_value": 1
+  },
+  {
+    "id": "fuse",
+    "name": "保險絲",
+    "description": "安全損失減半。前晚安全低於 50 時，下晚能量會減 1。",
+    "price": 20,
+    "max_stacks": 1,
+    "effect_type": "multiply",
+    "effect_target": "damage_multiplier",
+    "effect_value": 0.5
+  },
+  {
+    "id": "overtime",
+    "name": "加班費",
+    "description": "判對且依據成立時額外獲得 3 金幣。",
+    "price": 25,
+    "max_stacks": 1,
+    "effect_type": "add",
+    "effect_target": "correct_bonus",
+    "effect_value": 3
+  }
+]

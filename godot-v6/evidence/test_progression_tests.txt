@@ -1,0 +1,3 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS: 256 progression checks: energy/cache, seven upgrades, intuition privacy, income/floor, events, deterministic shop, stack/cap, all three five-night endings, export and restart.

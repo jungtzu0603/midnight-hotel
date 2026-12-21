@@ -1,0 +1,3 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS: opening visible/skip via actual click; active incident permits tools and confirmation; viewport mouse events reach all five desk hotspots, GUI close buttons do not fall through, evidence/confirmation work, real shop purchases and disabled buttons, next night.

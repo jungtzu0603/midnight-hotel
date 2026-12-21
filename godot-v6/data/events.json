@@ -1,0 +1,42 @@
+[
+  {
+    "id": "night_1",
+    "name": "教學夜",
+    "description": "先熟悉三項守則，偽人出現機率較低。",
+    "guest_count": 5,
+    "mimic_probability": 0.25,
+    "energy_modifier": 0
+  },
+  {
+    "id": "night_2",
+    "name": "停電夜",
+    "description": "電力不足，今晚基礎能量減少 1。",
+    "guest_count": 5,
+    "mimic_probability": 0.45,
+    "energy_modifier": -1
+  },
+  {
+    "id": "night_3",
+    "name": "客滿夜",
+    "description": "今晚有六位客人等待入住。",
+    "guest_count": 6,
+    "mimic_probability": 0.45,
+    "energy_modifier": 0
+  },
+  {
+    "id": "night_4",
+    "name": "偽人潮",
+    "description": "今晚偽人出現機率提高。",
+    "guest_count": 5,
+    "mimic_probability": 0.6,
+    "energy_modifier": 0
+  },
+  {
+    "id": "night_5",
+    "name": "最後一晚",
+    "description": "備用電源恢復，今晚基礎能量增加 1。",
+    "guest_count": 5,
+    "mimic_probability": 0.5,
+    "energy_modifier": 1
+  }
+]

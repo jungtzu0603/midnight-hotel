@@ -1,0 +1,3 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS: proximity + E, first-person desk, single inspector, modal/input lock, five-question cap, note cap, hidden outcomes, required reason, sequential five guests, delayed symptoms, dawn, reset, collision, actual HTTP fallback.

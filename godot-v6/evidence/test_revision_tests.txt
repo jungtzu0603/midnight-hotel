@@ -1,0 +1,3 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS: 75 v6 revision checks: delayed observable bell/review, ten-second upgrade, score order, economics, energy, credits, offline priority, five story chapters and endings, whitelist and restart.

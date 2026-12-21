@@ -1,0 +1,6 @@
+PASS: DOCX zip integrity, author IDs, test totals, three images.
+PASS: full demo scenario five nights, 26 decisions, five story chapters.
+PASS: consequence scenario traces and +5 apology reward.
+PASS: MP4 fully decoded; 1280x920, 30 fps, H.264/AAC, 179.17 seconds.
+VISUAL: all eight report pages inspected after final render; key video frames including delayed white-eye onset and cached review inspected.
+LIMIT: real AI provider, player experience and other devices not tested.

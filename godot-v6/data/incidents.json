@@ -1,0 +1,66 @@
+[
+  {
+    "id": "ceiling",
+    "description": "客人忽然停步，抬頭看了天花板一會兒。",
+    "trigger": "enter",
+    "cue": "pause",
+    "bias": 0.7,
+    "duration": 5.0
+  },
+  {
+    "id": "suitcase",
+    "description": "行李附近傳來輕輕的敲擊聲，隨即安靜下來。",
+    "trigger": "desk",
+    "cue": "tap",
+    "bias": 0.65,
+    "duration": 5.0
+  },
+  {
+    "id": "window",
+    "description": "雨中的窗外掠過一道剪影，轉眼就看不見了。",
+    "trigger": "enter",
+    "cue": "silhouette",
+    "bias": 0.8,
+    "duration": 5.0
+  },
+  {
+    "id": "flicker",
+    "description": "大廳的燈閃了一下；檢查工具仍正常運作。",
+    "trigger": "desk",
+    "cue": "flicker",
+    "bias": 0.5,
+    "duration": 5.0
+  },
+  {
+    "id": "steps",
+    "description": "走廊響起兩下腳步聲，卻沒有人走出來。",
+    "trigger": "desk",
+    "cue": "steps",
+    "bias": 0.75,
+    "duration": 5.0
+  },
+  {
+    "id": "rain",
+    "description": "窗上的雨聲忽然變密，像有人用指尖敲玻璃。",
+    "trigger": "enter",
+    "cue": "rain",
+    "bias": 0.25,
+    "duration": 5.0
+  },
+  {
+    "id": "clock",
+    "description": "牆內傳來一聲喀噠，客人也轉頭找聲音。",
+    "trigger": "desk",
+    "cue": "creak",
+    "bias": 0.35,
+    "duration": 5.0
+  },
+  {
+    "id": "breath",
+    "description": "客人在門邊停住，像在默數什麼，然後繼續走。",
+    "trigger": "enter",
+    "cue": "pause",
+    "bias": 0.6,
+    "duration": 5.0
+  }
+]

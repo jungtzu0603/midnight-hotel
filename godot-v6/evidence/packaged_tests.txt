@@ -1,0 +1,3 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS: delivered PCK loads JSON/assets, runs all five nights and 26 guests, executes inspections, buys upgrades, collects five story chapters, reaches final ending; test/server files excluded from PCK.

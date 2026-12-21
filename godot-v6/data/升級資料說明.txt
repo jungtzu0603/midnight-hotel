@@ -1,0 +1,11 @@
+資料驅動升級說明
+每個項目必填 id、name、description、price、max_stacks、effect_type、effect_target、effect_value。
+id 必須唯一。price 使用非負整數；max_stacks 使用正整數。
+effect_type 支援 add（逐級相加）、set（設定）、multiply（逐級相乘）。
+effect_target 支援：energy_bonus、mirror_auto、mirror_cost、shadow_cost、bell_cost、bell_duration、intuition_uses、intuition_cost、damage_multiplier、correct_bonus。
+各目標預設值見 scripts/progression.gd 的 apply_upgrade_effects()。
+新增沿用這些參數的商品只需改 upgrades.json，商店、效果計算、持有清單會自動讀入。
+mirror_auto 使用布林值及 set。能量與獎勵參數使用非負整數，時間使用正數，damage_multiplier 使用 0 到 1 的數字。
+新增全新的行為類型仍需程式支援。JSON 修改後需重新啟動專案，打包版需重新匯出。
+events.json 依陣列順序控制夜晚：id、name、description、guest_count、mimic_probability、energy_modifier。
+更改夜晚數量時，介面部分文案仍以本版本五晚設計為準。

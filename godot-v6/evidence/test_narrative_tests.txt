@@ -1,0 +1,3 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS: 75027 narrative checks; 1000 seeds, tone/prop/incident overlap, returns 494/1000, human intuition rate 0.15725397362191, traces, rewards, privacy, reset, deterministic campaign.

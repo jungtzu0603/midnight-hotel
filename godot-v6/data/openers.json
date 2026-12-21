@@ -1,0 +1,194 @@
+[
+  {
+    "id": "normal_01",
+    "text": "我來找三天前住在這裡的哥哥。",
+    "followup": "他只留了一張旅館名片。我想先住下，明天再打聽。",
+    "tone": "normal",
+    "weight_human": 8,
+    "weight_mimic": 3
+  },
+  {
+    "id": "normal_02",
+    "text": "請給我一間能看見日出的房間。",
+    "followup": "我答應一位朋友，替他看看這座城市的日出。",
+    "tone": "normal",
+    "weight_human": 8,
+    "weight_mimic": 3
+  },
+  {
+    "id": "normal_03",
+    "text": "這把傘是借來的，我明天得還。",
+    "followup": "傘柄上寫著名字。我不想讓借傘的人白等。",
+    "tone": "normal",
+    "weight_human": 8,
+    "weight_mimic": 3
+  },
+  {
+    "id": "normal_04",
+    "text": "我第一次一個人出遠門。",
+    "followup": "出門前練了很多次怎麼辦入住，現在還是忘了一半。",
+    "tone": "normal",
+    "weight_human": 8,
+    "weight_mimic": 3
+  },
+  {
+    "id": "normal_05",
+    "text": "我把演講稿忘在另一件外套裡了。",
+    "followup": "明天要上台，我只好今晚重新寫。",
+    "tone": "normal",
+    "weight_human": 8,
+    "weight_mimic": 3
+  },
+  {
+    "id": "normal_06",
+    "text": "今天是我搬離家鄉的第一天。",
+    "followup": "箱子裡沒有多少東西，但拿起來比想像中重。",
+    "tone": "normal",
+    "weight_human": 8,
+    "weight_mimic": 3
+  },
+  {
+    "id": "normal_07",
+    "text": "可以替我留一盞小燈嗎？",
+    "followup": "我習慣睡前讀幾頁書，很小的一盞就夠了。",
+    "tone": "normal",
+    "weight_human": 8,
+    "weight_mimic": 3
+  },
+  {
+    "id": "normal_08",
+    "text": "我想在天亮之前寫完一封信。",
+    "followup": "收信的人等了很久。這次我想把話說清楚。",
+    "tone": "normal",
+    "weight_human": 8,
+    "weight_mimic": 3
+  },
+  {
+    "id": "eerie_01",
+    "text": "請不要一直看我的臉。",
+    "followup": "我不習慣被陌生人盯著。檢查時我會配合。",
+    "tone": "eerie",
+    "weight_human": 2,
+    "weight_mimic": 7
+  },
+  {
+    "id": "eerie_02",
+    "text": "我的行李箱裡有東西在動，不用管它。",
+    "followup": "裡面的發條玩具老是自己鬆開。我一直沒修好。",
+    "tone": "eerie",
+    "weight_human": 2,
+    "weight_mimic": 7
+  },
+  {
+    "id": "eerie_03",
+    "text": "你昨天不是見過我嗎？",
+    "followup": "可能是我認錯人了。這幾天我睡得很少。",
+    "tone": "eerie",
+    "weight_human": 2,
+    "weight_mimic": 7
+  },
+  {
+    "id": "eerie_04",
+    "text": "我夢過這個櫃檯，連那盞燈都一樣。",
+    "followup": "夢裡接下來發生什麼，我醒來就忘了。",
+    "tone": "eerie",
+    "weight_human": 2,
+    "weight_mimic": 7
+  },
+  {
+    "id": "eerie_05",
+    "text": "外面的腳步聲，好像一直跟著我。",
+    "followup": "每次我停下來，它也停。我想先找個地方坐下。",
+    "tone": "eerie",
+    "weight_human": 2,
+    "weight_mimic": 7
+  },
+  {
+    "id": "eerie_06",
+    "text": "如果有人問起我，先不要回答。",
+    "followup": "我還沒準備好見那個人。先讓我安靜一晚。",
+    "tone": "eerie",
+    "weight_human": 2,
+    "weight_mimic": 7
+  },
+  {
+    "id": "eerie_07",
+    "text": "這間旅館，晚上也會有人唱歌嗎？",
+    "followup": "我在門外聽見一小段旋律，進門後就沒了。",
+    "tone": "eerie",
+    "weight_human": 2,
+    "weight_mimic": 7
+  },
+  {
+    "id": "eerie_08",
+    "text": "我明明把這張名片丟掉過。",
+    "followup": "今天它又在口袋裡。也許我有兩張，只是忘了。",
+    "tone": "eerie",
+    "weight_human": 2,
+    "weight_mimic": 7
+  },
+  {
+    "id": "funny_01",
+    "text": "你們的枕頭可以借我練習道歉嗎？",
+    "followup": "明天要跟朋友和好，我怕一開口又說錯話。",
+    "tone": "funny",
+    "weight_human": 4,
+    "weight_mimic": 3
+  },
+  {
+    "id": "funny_02",
+    "text": "有沒有不會聽見自己肚子叫的房間？",
+    "followup": "我晚餐只吃了一塊餅乾，現在它開始抗議了。",
+    "tone": "funny",
+    "weight_human": 4,
+    "weight_mimic": 3
+  },
+  {
+    "id": "funny_03",
+    "text": "我帶了三雙襪子，卻忘記帶鞋。",
+    "followup": "至少我可以每天換襪子。請別笑太大聲。",
+    "tone": "funny",
+    "weight_human": 4,
+    "weight_mimic": 3
+  },
+  {
+    "id": "funny_04",
+    "text": "我的鬧鐘比我還需要休假。",
+    "followup": "它今天叫了七次，我一次都沒起來。",
+    "tone": "funny",
+    "weight_human": 4,
+    "weight_mimic": 3
+  },
+  {
+    "id": "funny_05",
+    "text": "如果我打呼，請先敲門再投訴。",
+    "followup": "我朋友說我像一台很有禮貌的拖拉機。",
+    "tone": "funny",
+    "weight_human": 4,
+    "weight_mimic": 3
+  },
+  {
+    "id": "funny_06",
+    "text": "這個娃娃比我還挑床。",
+    "followup": "它是替朋友保管的。其實挑床的是我。",
+    "tone": "funny",
+    "weight_human": 4,
+    "weight_mimic": 3
+  },
+  {
+    "id": "funny_07",
+    "text": "你們有不需要整理的行李箱嗎？",
+    "followup": "我出門時很整齊，現在打開就像一場小型災難。",
+    "tone": "funny",
+    "weight_human": 4,
+    "weight_mimic": 3
+  },
+  {
+    "id": "funny_08",
+    "text": "我本來想露營，蚊子不同意。",
+    "followup": "我們談判了半小時，最後我把帳篷讓給牠們。",
+    "tone": "funny",
+    "weight_human": 4,
+    "weight_mimic": 3
+  }
+]

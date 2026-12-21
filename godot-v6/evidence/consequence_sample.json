@@ -1,0 +1,4909 @@
+{
+  "balance": {
+    "bell_onset_max": 5.0,
+    "bell_onset_min": 2.0,
+    "energy_per_guest": 1.5,
+    "human_reject_coins": -5.0,
+    "intuition_miss_rate": 0.15,
+    "minimum_base_energy": 5.0,
+    "unsupported_reject_reward": 0.0
+  },
+  "coins": 215,
+  "consequence_definitions": {
+    "apology_reward": 5.0,
+    "intuition_false_positive": 0.15,
+    "low_safety_energy_penalty": 1.0,
+    "low_safety_threshold": 50.0,
+    "return_lines": [
+      {
+        "followup": "昨晚我在別處等到天亮。今晚，希望你再給我一次機會。",
+        "id": "return_01",
+        "text": "我昨晚真的只是想住一晚。"
+      },
+      {
+        "followup": "你昨晚有你的顧慮。我願意再配合一次檢查。",
+        "id": "return_02",
+        "text": "又是我。今天可以重新檢查嗎？"
+      },
+      {
+        "followup": "我沒有走遠。雨又下起來了，我想再試一次。",
+        "id": "return_03",
+        "text": "你還記得昨天被你請出去的人嗎？"
+      }
+    ],
+    "return_probability": 0.5,
+    "trace_limit": 3.0,
+    "traces": [
+      {
+        "cue": "footprints",
+        "description": "入口到走廊之間，留著一串濕腳印。",
+        "id": "wet_steps"
+      },
+      {
+        "cue": "door",
+        "description": "走廊盡頭的房門半開著，裡面沒有聲音。",
+        "id": "ajar_door"
+      },
+      {
+        "cue": "stain",
+        "description": "地毯上的水漬，擦過之後又滲了出來。",
+        "id": "carpet_stain"
+      },
+      {
+        "cue": "lamp",
+        "description": "走廊多出一盞忽明忽暗的小燈。",
+        "id": "extra_lamp"
+      }
+    ]
+  },
+  "ending": "有人留在旅館裡",
+  "event_definitions": [
+    {
+      "description": "先熟悉三項守則，偽人出現機率較低。",
+      "energy_modifier": 0.0,
+      "guest_count": 5.0,
+      "id": "night_1",
+      "mimic_probability": 0.25,
+      "name": "教學夜"
+    },
+    {
+      "description": "電力不足，今晚基礎能量減少 1。",
+      "energy_modifier": -1.0,
+      "guest_count": 5.0,
+      "id": "night_2",
+      "mimic_probability": 0.45,
+      "name": "停電夜"
+    },
+    {
+      "description": "今晚有六位客人等待入住。",
+      "energy_modifier": 0.0,
+      "guest_count": 6.0,
+      "id": "night_3",
+      "mimic_probability": 0.45,
+      "name": "客滿夜"
+    },
+    {
+      "description": "今晚偽人出現機率提高。",
+      "energy_modifier": 0.0,
+      "guest_count": 5.0,
+      "id": "night_4",
+      "mimic_probability": 0.6,
+      "name": "偽人潮"
+    },
+    {
+      "description": "備用電源恢復，今晚基礎能量增加 1。",
+      "energy_modifier": 1.0,
+      "guest_count": 5.0,
+      "id": "night_5",
+      "mimic_probability": 0.5,
+      "name": "最後一晚"
+    }
+  ],
+  "incident_definitions": [
+    {
+      "bias": 0.7,
+      "cue": "pause",
+      "description": "客人忽然停步，抬頭看了天花板一會兒。",
+      "duration": 5.0,
+      "id": "ceiling",
+      "trigger": "enter"
+    },
+    {
+      "bias": 0.65,
+      "cue": "tap",
+      "description": "行李附近傳來輕輕的敲擊聲，隨即安靜下來。",
+      "duration": 5.0,
+      "id": "suitcase",
+      "trigger": "desk"
+    },
+    {
+      "bias": 0.8,
+      "cue": "silhouette",
+      "description": "雨中的窗外掠過一道剪影，轉眼就看不見了。",
+      "duration": 5.0,
+      "id": "window",
+      "trigger": "enter"
+    },
+    {
+      "bias": 0.5,
+      "cue": "flicker",
+      "description": "大廳的燈閃了一下；檢查工具仍正常運作。",
+      "duration": 5.0,
+      "id": "flicker",
+      "trigger": "desk"
+    },
+    {
+      "bias": 0.75,
+      "cue": "steps",
+      "description": "走廊響起兩下腳步聲，卻沒有人走出來。",
+      "duration": 5.0,
+      "id": "steps",
+      "trigger": "desk"
+    },
+    {
+      "bias": 0.25,
+      "cue": "rain",
+      "description": "窗上的雨聲忽然變密，像有人用指尖敲玻璃。",
+      "duration": 5.0,
+      "id": "rain",
+      "trigger": "enter"
+    },
+    {
+      "bias": 0.35,
+      "cue": "creak",
+      "description": "牆內傳來一聲喀噠，客人也轉頭找聲音。",
+      "duration": 5.0,
+      "id": "clock",
+      "trigger": "desk"
+    },
+    {
+      "bias": 0.6,
+      "cue": "pause",
+      "description": "客人在門邊停住，像在默數什麼，然後繼續走。",
+      "duration": 5.0,
+      "id": "breath",
+      "trigger": "enter"
+    }
+  ],
+  "night": 5,
+  "nights": [
+    {
+      "coin_gains": 0,
+      "coin_losses": 0,
+      "end_coins": 0,
+      "energy_capacity": 8,
+      "energy_log": [],
+      "energy_remaining": 8,
+      "event": {
+        "description": "先熟悉三項守則，偽人出現機率較低。",
+        "energy_modifier": 0.0,
+        "guest_count": 5.0,
+        "id": "night_1",
+        "mimic_probability": 0.25,
+        "name": "教學夜"
+      },
+      "guests": [
+        {
+          "anomaly_delay": 15.2190322875977,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是維修技師，這次來明日到附近工廠工作。",
+            "心情": "明天要上台，我只好今晚重新寫。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 2,
+            "coat": "6f7597",
+            "hair": "302a2a",
+            "prop": "folder",
+            "skin": "c59c7b",
+            "style": 0
+          },
+          "bell_onset": 4.54045152664185,
+          "flaws": [],
+          "human": true,
+          "id": "104734-0",
+          "incident": {
+
+          },
+          "intuition_alarm": false,
+          "job": "維修技師",
+          "mirror_missing": false,
+          "name": "黃予恩",
+          "opener": {
+            "followup": "明天要上台，我只好今晚重新寫。",
+            "id": "normal_05",
+            "text": "我把演講稿忘在另一件外套裡了。",
+            "tone": "normal",
+            "weight_human": 8.0,
+            "weight_mimic": 3.0
+          },
+          "opening": "我把演講稿忘在另一件外套裡了。",
+          "opening_followup": "明天要上台，我只好今晚重新寫。",
+          "person_id": "104734-0",
+          "personality": "沉穩、語速慢",
+          "prop": {
+            "id": "folder",
+            "name": "文件袋"
+          },
+          "purpose": "明日到附近工廠工作",
+          "reflection": {
+            "accessory": 2,
+            "coat": "6f7597",
+            "hair": "302a2a",
+            "prop": "folder",
+            "skin": "c59c7b",
+            "style": 0
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": false,
+          "white_eyes": false
+        },
+        {
+          "anomaly_delay": 14.0173244476318,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是業務員，這次來明日拜訪市區客戶。",
+            "心情": "至少我可以每天換襪子。請別笑太大聲。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 2,
+            "coat": "8b6374",
+            "hair": "a7a19a",
+            "prop": "umbrella",
+            "skin": "b78e70",
+            "style": 0
+          },
+          "bell_onset": 3.60057592391968,
+          "flaws": [],
+          "human": true,
+          "id": "104734-1",
+          "incident": {
+            "bias": 0.5,
+            "cue": "flicker",
+            "description": "大廳的燈閃了一下；檢查工具仍正常運作。",
+            "duration": 5.0,
+            "id": "flicker",
+            "trigger": "desk"
+          },
+          "intuition_alarm": false,
+          "job": "業務員",
+          "mirror_missing": false,
+          "name": "黃佩珊",
+          "opener": {
+            "followup": "至少我可以每天換襪子。請別笑太大聲。",
+            "id": "funny_03",
+            "text": "我帶了三雙襪子，卻忘記帶鞋。",
+            "tone": "funny",
+            "weight_human": 4.0,
+            "weight_mimic": 3.0
+          },
+          "opening": "我帶了三雙襪子，卻忘記帶鞋。",
+          "opening_followup": "至少我可以每天換襪子。請別笑太大聲。",
+          "person_id": "104734-1",
+          "personality": "禮貌、謹慎",
+          "prop": {
+            "id": "umbrella",
+            "name": "濕傘"
+          },
+          "purpose": "明日拜訪市區客戶",
+          "reflection": {
+            "accessory": 2,
+            "coat": "8b6374",
+            "hair": "a7a19a",
+            "prop": "umbrella",
+            "skin": "b78e70",
+            "style": 0
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": false,
+          "white_eyes": false
+        },
+        {
+          "anomaly_delay": 15.5106964111328,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是攝影師，這次來拍攝明日的清晨街景。",
+            "心情": "信封上寫著「給下一個坐在櫃檯後面的人」。寄件人那一欄被撕掉了。你知道阿岑是誰嗎？",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 1,
+            "coat": "8b6374",
+            "hair": "a7a19a",
+            "prop": "umbrella",
+            "skin": "c59c7b",
+            "style": 1
+          },
+          "bell_onset": 3.99642848968506,
+          "flaws": [
+            "mirror",
+            "bell"
+          ],
+          "human": false,
+          "id": "104734-2",
+          "incident": {
+
+          },
+          "intuition_alarm": true,
+          "job": "攝影師",
+          "mirror_missing": false,
+          "name": "陳伯文",
+          "opener": {
+            "followup": "信封上寫著「給下一個坐在櫃檯後面的人」。寄件人那一欄被撕掉了。你知道阿岑是誰嗎？",
+            "id": "letter_1",
+            "text": "有人託我把半張信封交給夜班員。上面只有「307」。",
+            "tone": "normal"
+          },
+          "opening": "有人託我把半張信封交給夜班員。上面只有「307」。",
+          "opening_followup": "信封上寫著「給下一個坐在櫃檯後面的人」。寄件人那一欄被撕掉了。你知道阿岑是誰嗎？",
+          "person_id": "104734-2",
+          "personality": "緊張、容易停頓",
+          "prop": {
+            "id": "umbrella",
+            "name": "濕傘"
+          },
+          "purpose": "拍攝明日的清晨街景",
+          "reflection": {
+            "accessory": 1,
+            "coat": "607c79",
+            "hair": "a7a19a",
+            "prop": "umbrella",
+            "skin": "c59c7b",
+            "style": 2
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": false,
+          "story_id": "letter_1",
+          "white_eyes": true
+        },
+        {
+          "anomaly_delay": 15.3552179336548,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是業務員，這次來明日拜訪市區客戶。",
+            "心情": "我出門時很整齊，現在打開就像一場小型災難。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 2,
+            "coat": "6f7597",
+            "hair": "302a2a",
+            "prop": "umbrella",
+            "skin": "c59c7b",
+            "style": 3
+          },
+          "bell_onset": 3.99827098846436,
+          "flaws": [],
+          "human": true,
+          "id": "104734-3",
+          "incident": {
+
+          },
+          "intuition_alarm": false,
+          "job": "業務員",
+          "mirror_missing": false,
+          "name": "許佩珊",
+          "opener": {
+            "followup": "我出門時很整齊，現在打開就像一場小型災難。",
+            "id": "funny_07",
+            "text": "你們有不需要整理的行李箱嗎？",
+            "tone": "funny",
+            "weight_human": 4.0,
+            "weight_mimic": 3.0
+          },
+          "opening": "你們有不需要整理的行李箱嗎？",
+          "opening_followup": "我出門時很整齊，現在打開就像一場小型災難。",
+          "person_id": "104734-3",
+          "personality": "健談、隨和",
+          "prop": {
+            "id": "umbrella",
+            "name": "濕傘"
+          },
+          "purpose": "明日拜訪市區客戶",
+          "reflection": {
+            "accessory": 2,
+            "coat": "6f7597",
+            "hair": "302a2a",
+            "prop": "umbrella",
+            "skin": "c59c7b",
+            "style": 3
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": false,
+          "white_eyes": false
+        },
+        {
+          "anomaly_delay": 12.123291015625,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是研究助理，這次來參加明日的學術活動。",
+            "心情": "我晚餐只吃了一塊餅乾，現在它開始抗議了。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 1,
+            "coat": "687987",
+            "hair": "a7a19a",
+            "prop": "suitcase",
+            "skin": "e2c6a7",
+            "style": 1
+          },
+          "bell_onset": 3.40702342987061,
+          "flaws": [],
+          "human": true,
+          "id": "104734-4",
+          "incident": {
+
+          },
+          "intuition_alarm": false,
+          "job": "研究助理",
+          "mirror_missing": false,
+          "name": "蔡以寧",
+          "opener": {
+            "followup": "我晚餐只吃了一塊餅乾，現在它開始抗議了。",
+            "id": "funny_02",
+            "text": "有沒有不會聽見自己肚子叫的房間？",
+            "tone": "funny",
+            "weight_human": 4.0,
+            "weight_mimic": 3.0
+          },
+          "opening": "有沒有不會聽見自己肚子叫的房間？",
+          "opening_followup": "我晚餐只吃了一塊餅乾，現在它開始抗議了。",
+          "person_id": "104734-4",
+          "personality": "禮貌、謹慎",
+          "prop": {
+            "id": "suitcase",
+            "name": "行李箱"
+          },
+          "purpose": "參加明日的學術活動",
+          "reflection": {
+            "accessory": 1,
+            "coat": "687987",
+            "hair": "a7a19a",
+            "prop": "suitcase",
+            "skin": "e2c6a7",
+            "style": 1
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": false,
+          "white_eyes": false
+        }
+      ],
+      "incidents": [],
+      "income": 0,
+      "low_safety_penalty": 0,
+      "night": 1,
+      "raw_score": -30,
+      "records": [
+        {
+          "allow": false,
+          "base_damage": 0,
+          "coin_change": 0,
+          "coin_reward": -5,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "我把演講稿忘在另一件外套裡了。"
+            }
+          ],
+          "correct": false,
+          "damage": 0,
+          "delta": -5,
+          "flaws": [],
+          "guest": {
+            "anomaly_delay": 15.2190322875977,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是維修技師，這次來明日到附近工廠工作。",
+              "心情": "明天要上台，我只好今晚重新寫。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 2,
+              "coat": "6f7597",
+              "hair": "302a2a",
+              "prop": "folder",
+              "skin": "c59c7b",
+              "style": 0
+            },
+            "bell_onset": 4.54045152664185,
+            "flaws": [],
+            "human": true,
+            "id": "104734-0",
+            "incident": {
+
+            },
+            "intuition_alarm": false,
+            "job": "維修技師",
+            "mirror_missing": false,
+            "name": "黃予恩",
+            "opener": {
+              "followup": "明天要上台，我只好今晚重新寫。",
+              "id": "normal_05",
+              "text": "我把演講稿忘在另一件外套裡了。",
+              "tone": "normal",
+              "weight_human": 8.0,
+              "weight_mimic": 3.0
+            },
+            "opening": "我把演講稿忘在另一件外套裡了。",
+            "opening_followup": "明天要上台，我只好今晚重新寫。",
+            "person_id": "104734-0",
+            "personality": "沉穩、語速慢",
+            "prop": {
+              "id": "folder",
+              "name": "文件袋"
+            },
+            "purpose": "明日到附近工廠工作",
+            "reflection": {
+              "accessory": 2,
+              "coat": "6f7597",
+              "hair": "302a2a",
+              "prop": "folder",
+              "skin": "c59c7b",
+              "style": 0
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": false,
+            "white_eyes": false
+          },
+          "human": true,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "黃予恩",
+          "note": "",
+          "reason": "mirror",
+          "reward_parts": {
+            "apology": 0,
+            "base": -5,
+            "overtime": 0,
+            "total": -5
+          },
+          "supported": false
+        },
+        {
+          "allow": false,
+          "base_damage": 0,
+          "coin_change": 0,
+          "coin_reward": -5,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "我帶了三雙襪子，卻忘記帶鞋。"
+            }
+          ],
+          "correct": false,
+          "damage": 0,
+          "delta": -5,
+          "flaws": [],
+          "guest": {
+            "anomaly_delay": 14.0173244476318,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是業務員，這次來明日拜訪市區客戶。",
+              "心情": "至少我可以每天換襪子。請別笑太大聲。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 2,
+              "coat": "8b6374",
+              "hair": "a7a19a",
+              "prop": "umbrella",
+              "skin": "b78e70",
+              "style": 0
+            },
+            "bell_onset": 3.60057592391968,
+            "flaws": [],
+            "human": true,
+            "id": "104734-1",
+            "incident": {
+              "bias": 0.5,
+              "cue": "flicker",
+              "description": "大廳的燈閃了一下；檢查工具仍正常運作。",
+              "duration": 5.0,
+              "id": "flicker",
+              "trigger": "desk"
+            },
+            "intuition_alarm": false,
+            "job": "業務員",
+            "mirror_missing": false,
+            "name": "黃佩珊",
+            "opener": {
+              "followup": "至少我可以每天換襪子。請別笑太大聲。",
+              "id": "funny_03",
+              "text": "我帶了三雙襪子，卻忘記帶鞋。",
+              "tone": "funny",
+              "weight_human": 4.0,
+              "weight_mimic": 3.0
+            },
+            "opening": "我帶了三雙襪子，卻忘記帶鞋。",
+            "opening_followup": "至少我可以每天換襪子。請別笑太大聲。",
+            "person_id": "104734-1",
+            "personality": "禮貌、謹慎",
+            "prop": {
+              "id": "umbrella",
+              "name": "濕傘"
+            },
+            "purpose": "明日拜訪市區客戶",
+            "reflection": {
+              "accessory": 2,
+              "coat": "8b6374",
+              "hair": "a7a19a",
+              "prop": "umbrella",
+              "skin": "b78e70",
+              "style": 0
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": false,
+            "white_eyes": false
+          },
+          "human": true,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "黃佩珊",
+          "note": "",
+          "reason": "mirror",
+          "reward_parts": {
+            "apology": 0,
+            "base": -5,
+            "overtime": 0,
+            "total": -5
+          },
+          "supported": false
+        },
+        {
+          "allow": true,
+          "base_damage": 20,
+          "coin_change": 0,
+          "coin_reward": -10,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "有人託我把半張信封交給夜班員。上面只有「307」。"
+            }
+          ],
+          "correct": false,
+          "damage": 20,
+          "delta": -10,
+          "flaws": [
+            "mirror",
+            "bell"
+          ],
+          "guest": {
+            "anomaly_delay": 15.5106964111328,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是攝影師，這次來拍攝明日的清晨街景。",
+              "心情": "信封上寫著「給下一個坐在櫃檯後面的人」。寄件人那一欄被撕掉了。你知道阿岑是誰嗎？",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 1,
+              "coat": "8b6374",
+              "hair": "a7a19a",
+              "prop": "umbrella",
+              "skin": "c59c7b",
+              "style": 1
+            },
+            "bell_onset": 3.99642848968506,
+            "flaws": [
+              "mirror",
+              "bell"
+            ],
+            "human": false,
+            "id": "104734-2",
+            "incident": {
+
+            },
+            "intuition_alarm": true,
+            "job": "攝影師",
+            "mirror_missing": false,
+            "name": "陳伯文",
+            "opener": {
+              "followup": "信封上寫著「給下一個坐在櫃檯後面的人」。寄件人那一欄被撕掉了。你知道阿岑是誰嗎？",
+              "id": "letter_1",
+              "text": "有人託我把半張信封交給夜班員。上面只有「307」。",
+              "tone": "normal"
+            },
+            "opening": "有人託我把半張信封交給夜班員。上面只有「307」。",
+            "opening_followup": "信封上寫著「給下一個坐在櫃檯後面的人」。寄件人那一欄被撕掉了。你知道阿岑是誰嗎？",
+            "person_id": "104734-2",
+            "personality": "緊張、容易停頓",
+            "prop": {
+              "id": "umbrella",
+              "name": "濕傘"
+            },
+            "purpose": "拍攝明日的清晨街景",
+            "reflection": {
+              "accessory": 1,
+              "coat": "607c79",
+              "hair": "a7a19a",
+              "prop": "umbrella",
+              "skin": "c59c7b",
+              "style": 2
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": false,
+            "story_id": "letter_1",
+            "white_eyes": true
+          },
+          "human": false,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "陳伯文",
+          "note": "",
+          "reason": "mirror",
+          "reward_parts": {
+            "apology": 0,
+            "base": -10,
+            "overtime": 0,
+            "total": -10
+          },
+          "supported": true
+        },
+        {
+          "allow": false,
+          "base_damage": 0,
+          "coin_change": 0,
+          "coin_reward": -5,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "你們有不需要整理的行李箱嗎？"
+            }
+          ],
+          "correct": false,
+          "damage": 0,
+          "delta": -5,
+          "flaws": [],
+          "guest": {
+            "anomaly_delay": 15.3552179336548,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是業務員，這次來明日拜訪市區客戶。",
+              "心情": "我出門時很整齊，現在打開就像一場小型災難。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 2,
+              "coat": "6f7597",
+              "hair": "302a2a",
+              "prop": "umbrella",
+              "skin": "c59c7b",
+              "style": 3
+            },
+            "bell_onset": 3.99827098846436,
+            "flaws": [],
+            "human": true,
+            "id": "104734-3",
+            "incident": {
+
+            },
+            "intuition_alarm": false,
+            "job": "業務員",
+            "mirror_missing": false,
+            "name": "許佩珊",
+            "opener": {
+              "followup": "我出門時很整齊，現在打開就像一場小型災難。",
+              "id": "funny_07",
+              "text": "你們有不需要整理的行李箱嗎？",
+              "tone": "funny",
+              "weight_human": 4.0,
+              "weight_mimic": 3.0
+            },
+            "opening": "你們有不需要整理的行李箱嗎？",
+            "opening_followup": "我出門時很整齊，現在打開就像一場小型災難。",
+            "person_id": "104734-3",
+            "personality": "健談、隨和",
+            "prop": {
+              "id": "umbrella",
+              "name": "濕傘"
+            },
+            "purpose": "明日拜訪市區客戶",
+            "reflection": {
+              "accessory": 2,
+              "coat": "6f7597",
+              "hair": "302a2a",
+              "prop": "umbrella",
+              "skin": "c59c7b",
+              "style": 3
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": false,
+            "white_eyes": false
+          },
+          "human": true,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "許佩珊",
+          "note": "",
+          "reason": "mirror",
+          "reward_parts": {
+            "apology": 0,
+            "base": -5,
+            "overtime": 0,
+            "total": -5
+          },
+          "supported": false
+        },
+        {
+          "allow": false,
+          "base_damage": 0,
+          "coin_change": 0,
+          "coin_reward": -5,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "有沒有不會聽見自己肚子叫的房間？"
+            }
+          ],
+          "correct": false,
+          "damage": 0,
+          "delta": -5,
+          "flaws": [],
+          "guest": {
+            "anomaly_delay": 12.123291015625,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是研究助理，這次來參加明日的學術活動。",
+              "心情": "我晚餐只吃了一塊餅乾，現在它開始抗議了。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 1,
+              "coat": "687987",
+              "hair": "a7a19a",
+              "prop": "suitcase",
+              "skin": "e2c6a7",
+              "style": 1
+            },
+            "bell_onset": 3.40702342987061,
+            "flaws": [],
+            "human": true,
+            "id": "104734-4",
+            "incident": {
+
+            },
+            "intuition_alarm": false,
+            "job": "研究助理",
+            "mirror_missing": false,
+            "name": "蔡以寧",
+            "opener": {
+              "followup": "我晚餐只吃了一塊餅乾，現在它開始抗議了。",
+              "id": "funny_02",
+              "text": "有沒有不會聽見自己肚子叫的房間？",
+              "tone": "funny",
+              "weight_human": 4.0,
+              "weight_mimic": 3.0
+            },
+            "opening": "有沒有不會聽見自己肚子叫的房間？",
+            "opening_followup": "我晚餐只吃了一塊餅乾，現在它開始抗議了。",
+            "person_id": "104734-4",
+            "personality": "禮貌、謹慎",
+            "prop": {
+              "id": "suitcase",
+              "name": "行李箱"
+            },
+            "purpose": "參加明日的學術活動",
+            "reflection": {
+              "accessory": 1,
+              "coat": "687987",
+              "hair": "a7a19a",
+              "prop": "suitcase",
+              "skin": "e2c6a7",
+              "style": 1
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": false,
+            "white_eyes": false
+          },
+          "human": true,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "蔡以寧",
+          "note": "",
+          "reason": "mirror",
+          "reward_parts": {
+            "apology": 0,
+            "base": -5,
+            "overtime": 0,
+            "total": -5
+          },
+          "supported": false
+        }
+      ],
+      "resulting_traces": [
+        {
+          "cue": "door",
+          "description": "走廊盡頭的房門半開著，裡面沒有聲音。",
+          "id": "ajar_door",
+          "origin_guest_id": "104734-2",
+          "visible_from_night": 2
+        }
+      ],
+      "returnee": {
+
+      },
+      "safety": 80,
+      "score": 0,
+      "seed": 104734,
+      "shop_offers": [
+        {
+          "description": "鏡面直接顯示倒影，不消耗能量。",
+          "effect_target": "mirror_auto",
+          "effect_type": "set",
+          "effect_value": true,
+          "id": "wide_mirror",
+          "max_stacks": 1.0,
+          "name": "廣角鏡",
+          "price": 40.0
+        },
+        {
+          "description": "判對且依據成立時額外獲得 3 金幣。",
+          "effect_target": "correct_bonus",
+          "effect_type": "add",
+          "effect_value": 3.0,
+          "id": "overtime",
+          "max_stacks": 1.0,
+          "name": "加班費",
+          "price": 25.0
+        },
+        {
+          "description": "每晚一次，耗 1 能量。約 15% 誤報或漏報，兩種提示都不是證據。",
+          "effect_target": "intuition_uses",
+          "effect_type": "add",
+          "effect_value": 1.0,
+          "id": "intuition",
+          "max_stacks": 1.0,
+          "name": "直覺",
+          "price": 50.0
+        }
+      ],
+      "start_coins": 0,
+      "story_chapter": {
+        "brief": "上一位夜班員阿岑三天沒來。抽屜只剩一個寫著「307」的空信封。今晚留意提到信封的客人。",
+        "clue": "半張信封的收件人不是住客，而是「下一位夜班員」。",
+        "followup": "信封上寫著「給下一個坐在櫃檯後面的人」。寄件人那一欄被撕掉了。你知道阿岑是誰嗎？",
+        "id": "letter_1",
+        "opening": "有人託我把半張信封交給夜班員。上面只有「307」。",
+        "recap": "信不是寄給 307 號房的客人。它在等接手這份工作的人。",
+        "title": "未署名的信"
+      },
+      "story_clues": [],
+      "traces": [],
+      "upgrades": {
+
+      }
+    },
+    {
+      "coin_gains": 55,
+      "coin_losses": 0,
+      "end_coins": 55,
+      "energy_capacity": 7,
+      "energy_log": [],
+      "energy_remaining": 7,
+      "event": {
+        "description": "電力不足，今晚基礎能量減少 1。",
+        "energy_modifier": -1.0,
+        "guest_count": 5.0,
+        "id": "night_2",
+        "mimic_probability": 0.45,
+        "name": "停電夜"
+      },
+      "guests": [
+        {
+          "anomaly_delay": 9.16152667999268,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是插畫家，這次來拜訪住在附近的朋友。",
+            "心情": "收信的人等了很久。這次我想把話說清楚。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 2,
+            "coat": "607c79",
+            "hair": "4a352b",
+            "prop": "flowers",
+            "skin": "d7b592",
+            "style": 1
+          },
+          "bell_onset": 2.70815277099609,
+          "flaws": [],
+          "human": true,
+          "id": "209463-0",
+          "incident": {
+
+          },
+          "intuition_alarm": false,
+          "job": "插畫家",
+          "mirror_missing": false,
+          "name": "江以寧",
+          "opener": {
+            "followup": "收信的人等了很久。這次我想把話說清楚。",
+            "id": "normal_08",
+            "text": "我想在天亮之前寫完一封信。",
+            "tone": "normal",
+            "weight_human": 8.0,
+            "weight_mimic": 3.0
+          },
+          "opening": "我想在天亮之前寫完一封信。",
+          "opening_followup": "收信的人等了很久。這次我想把話說清楚。",
+          "person_id": "209463-0",
+          "personality": "話少、疲倦",
+          "prop": {
+            "id": "flowers",
+            "name": "花束"
+          },
+          "purpose": "拜訪住在附近的朋友",
+          "reflection": {
+            "accessory": 2,
+            "coat": "607c79",
+            "hair": "4a352b",
+            "prop": "flowers",
+            "skin": "d7b592",
+            "style": 1
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": false,
+          "white_eyes": false
+        },
+        {
+          "anomaly_delay": 10.0764598846436,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是維修技師，這次來明日到附近工廠工作。",
+            "心情": "我沒有走遠。雨又下起來了，我想再試一次。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 2,
+            "coat": "6f7597",
+            "hair": "302a2a",
+            "prop": "folder",
+            "skin": "c59c7b",
+            "style": 0
+          },
+          "bell_onset": 3.66881012916565,
+          "flaws": [],
+          "human": true,
+          "id": "209463-1",
+          "incident": {
+
+          },
+          "intuition_alarm": false,
+          "job": "維修技師",
+          "mirror_missing": false,
+          "name": "黃予恩",
+          "opener": {
+            "followup": "我沒有走遠。雨又下起來了，我想再試一次。",
+            "id": "return_03",
+            "text": "你還記得昨天被你請出去的人嗎？",
+            "tone": "normal"
+          },
+          "opening": "你還記得昨天被你請出去的人嗎？",
+          "opening_followup": "我沒有走遠。雨又下起來了，我想再試一次。",
+          "person_id": "104734-0",
+          "personality": "沉穩、語速慢",
+          "prop": {
+            "id": "folder",
+            "name": "文件袋"
+          },
+          "purpose": "明日到附近工廠工作",
+          "reflection": {
+            "accessory": 2,
+            "coat": "6f7597",
+            "hair": "302a2a",
+            "prop": "folder",
+            "skin": "c59c7b",
+            "style": 0
+          },
+          "return_from_night": 1,
+          "returning": true,
+          "shadow_missing": false,
+          "white_eyes": false
+        },
+        {
+          "anomaly_delay": 12.1788568496704,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是插畫家，這次來拜訪住在附近的朋友。",
+            "心情": "我習慣睡前讀幾頁書，很小的一盞就夠了。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 1,
+            "coat": "9b806c",
+            "hair": "a7a19a",
+            "prop": "flowers",
+            "skin": "d7b592",
+            "style": 2
+          },
+          "bell_onset": 2.77644395828247,
+          "flaws": [],
+          "human": true,
+          "id": "209463-2",
+          "incident": {
+            "bias": 0.35,
+            "cue": "creak",
+            "description": "牆內傳來一聲喀噠，客人也轉頭找聲音。",
+            "duration": 5.0,
+            "id": "clock",
+            "trigger": "desk"
+          },
+          "intuition_alarm": false,
+          "job": "插畫家",
+          "mirror_missing": false,
+          "name": "徐承安",
+          "opener": {
+            "followup": "我習慣睡前讀幾頁書，很小的一盞就夠了。",
+            "id": "normal_07",
+            "text": "可以替我留一盞小燈嗎？",
+            "tone": "normal",
+            "weight_human": 8.0,
+            "weight_mimic": 3.0
+          },
+          "opening": "可以替我留一盞小燈嗎？",
+          "opening_followup": "我習慣睡前讀幾頁書，很小的一盞就夠了。",
+          "person_id": "209463-2",
+          "personality": "急著休息，但願意配合",
+          "prop": {
+            "id": "flowers",
+            "name": "花束"
+          },
+          "purpose": "拜訪住在附近的朋友",
+          "reflection": {
+            "accessory": 1,
+            "coat": "9b806c",
+            "hair": "a7a19a",
+            "prop": "flowers",
+            "skin": "d7b592",
+            "style": 2
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": false,
+          "white_eyes": false
+        },
+        {
+          "anomaly_delay": 12.3143606185913,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是護理師，這次來輪班後休息。",
+            "心情": "我替他修過桌燈。他在紙背寫過：「害怕不是證據。可我那晚，把所有人都趕走了。」那張紙也是從 307 拿出來的。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 1,
+            "coat": "9b806c",
+            "hair": "a7a19a",
+            "prop": "camera",
+            "skin": "c59c7b",
+            "style": 1
+          },
+          "bell_onset": 4.02188301086426,
+          "flaws": [
+            "mirror"
+          ],
+          "human": false,
+          "id": "209463-3",
+          "incident": {
+
+          },
+          "intuition_alarm": true,
+          "job": "護理師",
+          "mirror_missing": true,
+          "name": "黃雨晴",
+          "opener": {
+            "followup": "我替他修過桌燈。他在紙背寫過：「害怕不是證據。可我那晚，把所有人都趕走了。」那張紙也是從 307 拿出來的。",
+            "id": "letter_2",
+            "text": "這是阿岑的字。我記得他總把「確定」兩個字寫得很重。",
+            "tone": "normal"
+          },
+          "opening": "這是阿岑的字。我記得他總把「確定」兩個字寫得很重。",
+          "opening_followup": "我替他修過桌燈。他在紙背寫過：「害怕不是證據。可我那晚，把所有人都趕走了。」那張紙也是從 307 拿出來的。",
+          "person_id": "209463-3",
+          "personality": "話少、疲倦",
+          "prop": {
+            "id": "camera",
+            "name": "相機"
+          },
+          "purpose": "輪班後休息",
+          "reflection": {
+            "accessory": 1,
+            "coat": "9b806c",
+            "hair": "a7a19a",
+            "prop": "camera",
+            "skin": "c59c7b",
+            "style": 1
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": false,
+          "story_id": "letter_2",
+          "white_eyes": false
+        },
+        {
+          "anomaly_delay": 11.1578826904297,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是教師，這次來參加明日的圖書館書展。",
+            "心情": "我還沒準備好見那個人。先讓我安靜一晚。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 1,
+            "coat": "687987",
+            "hair": "655347",
+            "prop": "doll",
+            "skin": "b78e70",
+            "style": 2
+          },
+          "bell_onset": 3.27131175994873,
+          "flaws": [
+            "shadow"
+          ],
+          "human": false,
+          "id": "209463-4",
+          "incident": {
+
+          },
+          "intuition_alarm": true,
+          "job": "教師",
+          "mirror_missing": false,
+          "name": "陳若庭",
+          "opener": {
+            "followup": "我還沒準備好見那個人。先讓我安靜一晚。",
+            "id": "eerie_06",
+            "text": "如果有人問起我，先不要回答。",
+            "tone": "eerie",
+            "weight_human": 2.0,
+            "weight_mimic": 7.0
+          },
+          "opening": "如果有人問起我，先不要回答。",
+          "opening_followup": "我還沒準備好見那個人。先讓我安靜一晚。",
+          "person_id": "209463-4",
+          "personality": "健談、隨和",
+          "prop": {
+            "id": "doll",
+            "name": "娃娃"
+          },
+          "purpose": "參加明日的圖書館書展",
+          "reflection": {
+            "accessory": 1,
+            "coat": "687987",
+            "hair": "655347",
+            "prop": "doll",
+            "skin": "b78e70",
+            "style": 2
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": true,
+          "white_eyes": false
+        }
+      ],
+      "incidents": [],
+      "income": 55,
+      "low_safety_penalty": 0,
+      "night": 2,
+      "raw_score": 50,
+      "records": [
+        {
+          "allow": true,
+          "base_damage": 0,
+          "coin_change": 10,
+          "coin_reward": 10,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "我想在天亮之前寫完一封信。"
+            }
+          ],
+          "correct": true,
+          "damage": 0,
+          "delta": 10,
+          "flaws": [],
+          "guest": {
+            "anomaly_delay": 9.16152667999268,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是插畫家，這次來拜訪住在附近的朋友。",
+              "心情": "收信的人等了很久。這次我想把話說清楚。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 2,
+              "coat": "607c79",
+              "hair": "4a352b",
+              "prop": "flowers",
+              "skin": "d7b592",
+              "style": 1
+            },
+            "bell_onset": 2.70815277099609,
+            "flaws": [],
+            "human": true,
+            "id": "209463-0",
+            "incident": {
+
+            },
+            "intuition_alarm": false,
+            "job": "插畫家",
+            "mirror_missing": false,
+            "name": "江以寧",
+            "opener": {
+              "followup": "收信的人等了很久。這次我想把話說清楚。",
+              "id": "normal_08",
+              "text": "我想在天亮之前寫完一封信。",
+              "tone": "normal",
+              "weight_human": 8.0,
+              "weight_mimic": 3.0
+            },
+            "opening": "我想在天亮之前寫完一封信。",
+            "opening_followup": "收信的人等了很久。這次我想把話說清楚。",
+            "person_id": "209463-0",
+            "personality": "話少、疲倦",
+            "prop": {
+              "id": "flowers",
+              "name": "花束"
+            },
+            "purpose": "拜訪住在附近的朋友",
+            "reflection": {
+              "accessory": 2,
+              "coat": "607c79",
+              "hair": "4a352b",
+              "prop": "flowers",
+              "skin": "d7b592",
+              "style": 1
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": false,
+            "white_eyes": false
+          },
+          "human": true,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "江以寧",
+          "note": "",
+          "reason": "",
+          "reward_parts": {
+            "apology": 0,
+            "base": 10,
+            "overtime": 0,
+            "total": 10
+          },
+          "supported": true
+        },
+        {
+          "allow": true,
+          "base_damage": 0,
+          "coin_change": 15,
+          "coin_reward": 15,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "你還記得昨天被你請出去的人嗎？"
+            }
+          ],
+          "correct": true,
+          "damage": 0,
+          "delta": 10,
+          "flaws": [],
+          "guest": {
+            "anomaly_delay": 10.0764598846436,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是維修技師，這次來明日到附近工廠工作。",
+              "心情": "我沒有走遠。雨又下起來了，我想再試一次。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 2,
+              "coat": "6f7597",
+              "hair": "302a2a",
+              "prop": "folder",
+              "skin": "c59c7b",
+              "style": 0
+            },
+            "bell_onset": 3.66881012916565,
+            "flaws": [],
+            "human": true,
+            "id": "209463-1",
+            "incident": {
+
+            },
+            "intuition_alarm": false,
+            "job": "維修技師",
+            "mirror_missing": false,
+            "name": "黃予恩",
+            "opener": {
+              "followup": "我沒有走遠。雨又下起來了，我想再試一次。",
+              "id": "return_03",
+              "text": "你還記得昨天被你請出去的人嗎？",
+              "tone": "normal"
+            },
+            "opening": "你還記得昨天被你請出去的人嗎？",
+            "opening_followup": "我沒有走遠。雨又下起來了，我想再試一次。",
+            "person_id": "104734-0",
+            "personality": "沉穩、語速慢",
+            "prop": {
+              "id": "folder",
+              "name": "文件袋"
+            },
+            "purpose": "明日到附近工廠工作",
+            "reflection": {
+              "accessory": 2,
+              "coat": "6f7597",
+              "hair": "302a2a",
+              "prop": "folder",
+              "skin": "c59c7b",
+              "style": 0
+            },
+            "return_from_night": 1,
+            "returning": true,
+            "shadow_missing": false,
+            "white_eyes": false
+          },
+          "human": true,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "黃予恩",
+          "note": "",
+          "reason": "",
+          "reward_parts": {
+            "apology": 5,
+            "base": 10,
+            "overtime": 0,
+            "total": 15
+          },
+          "supported": true
+        },
+        {
+          "allow": true,
+          "base_damage": 0,
+          "coin_change": 10,
+          "coin_reward": 10,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "可以替我留一盞小燈嗎？"
+            }
+          ],
+          "correct": true,
+          "damage": 0,
+          "delta": 10,
+          "flaws": [],
+          "guest": {
+            "anomaly_delay": 12.1788568496704,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是插畫家，這次來拜訪住在附近的朋友。",
+              "心情": "我習慣睡前讀幾頁書，很小的一盞就夠了。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 1,
+              "coat": "9b806c",
+              "hair": "a7a19a",
+              "prop": "flowers",
+              "skin": "d7b592",
+              "style": 2
+            },
+            "bell_onset": 2.77644395828247,
+            "flaws": [],
+            "human": true,
+            "id": "209463-2",
+            "incident": {
+              "bias": 0.35,
+              "cue": "creak",
+              "description": "牆內傳來一聲喀噠，客人也轉頭找聲音。",
+              "duration": 5.0,
+              "id": "clock",
+              "trigger": "desk"
+            },
+            "intuition_alarm": false,
+            "job": "插畫家",
+            "mirror_missing": false,
+            "name": "徐承安",
+            "opener": {
+              "followup": "我習慣睡前讀幾頁書，很小的一盞就夠了。",
+              "id": "normal_07",
+              "text": "可以替我留一盞小燈嗎？",
+              "tone": "normal",
+              "weight_human": 8.0,
+              "weight_mimic": 3.0
+            },
+            "opening": "可以替我留一盞小燈嗎？",
+            "opening_followup": "我習慣睡前讀幾頁書，很小的一盞就夠了。",
+            "person_id": "209463-2",
+            "personality": "急著休息，但願意配合",
+            "prop": {
+              "id": "flowers",
+              "name": "花束"
+            },
+            "purpose": "拜訪住在附近的朋友",
+            "reflection": {
+              "accessory": 1,
+              "coat": "9b806c",
+              "hair": "a7a19a",
+              "prop": "flowers",
+              "skin": "d7b592",
+              "style": 2
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": false,
+            "white_eyes": false
+          },
+          "human": true,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "徐承安",
+          "note": "",
+          "reason": "",
+          "reward_parts": {
+            "apology": 0,
+            "base": 10,
+            "overtime": 0,
+            "total": 10
+          },
+          "supported": true
+        },
+        {
+          "allow": false,
+          "base_damage": 0,
+          "coin_change": 10,
+          "coin_reward": 10,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "這是阿岑的字。我記得他總把「確定」兩個字寫得很重。"
+            }
+          ],
+          "correct": true,
+          "damage": 0,
+          "delta": 10,
+          "flaws": [
+            "mirror"
+          ],
+          "guest": {
+            "anomaly_delay": 12.3143606185913,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是護理師，這次來輪班後休息。",
+              "心情": "我替他修過桌燈。他在紙背寫過：「害怕不是證據。可我那晚，把所有人都趕走了。」那張紙也是從 307 拿出來的。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 1,
+              "coat": "9b806c",
+              "hair": "a7a19a",
+              "prop": "camera",
+              "skin": "c59c7b",
+              "style": 1
+            },
+            "bell_onset": 4.02188301086426,
+            "flaws": [
+              "mirror"
+            ],
+            "human": false,
+            "id": "209463-3",
+            "incident": {
+
+            },
+            "intuition_alarm": true,
+            "job": "護理師",
+            "mirror_missing": true,
+            "name": "黃雨晴",
+            "opener": {
+              "followup": "我替他修過桌燈。他在紙背寫過：「害怕不是證據。可我那晚，把所有人都趕走了。」那張紙也是從 307 拿出來的。",
+              "id": "letter_2",
+              "text": "這是阿岑的字。我記得他總把「確定」兩個字寫得很重。",
+              "tone": "normal"
+            },
+            "opening": "這是阿岑的字。我記得他總把「確定」兩個字寫得很重。",
+            "opening_followup": "我替他修過桌燈。他在紙背寫過：「害怕不是證據。可我那晚，把所有人都趕走了。」那張紙也是從 307 拿出來的。",
+            "person_id": "209463-3",
+            "personality": "話少、疲倦",
+            "prop": {
+              "id": "camera",
+              "name": "相機"
+            },
+            "purpose": "輪班後休息",
+            "reflection": {
+              "accessory": 1,
+              "coat": "9b806c",
+              "hair": "a7a19a",
+              "prop": "camera",
+              "skin": "c59c7b",
+              "style": 1
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": false,
+            "story_id": "letter_2",
+            "white_eyes": false
+          },
+          "human": false,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "黃雨晴",
+          "note": "",
+          "reason": "mirror",
+          "reward_parts": {
+            "apology": 0,
+            "base": 10,
+            "overtime": 0,
+            "total": 10
+          },
+          "supported": true
+        },
+        {
+          "allow": false,
+          "base_damage": 0,
+          "coin_change": 10,
+          "coin_reward": 10,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "如果有人問起我，先不要回答。"
+            }
+          ],
+          "correct": true,
+          "damage": 0,
+          "delta": 10,
+          "flaws": [
+            "shadow"
+          ],
+          "guest": {
+            "anomaly_delay": 11.1578826904297,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是教師，這次來參加明日的圖書館書展。",
+              "心情": "我還沒準備好見那個人。先讓我安靜一晚。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 1,
+              "coat": "687987",
+              "hair": "655347",
+              "prop": "doll",
+              "skin": "b78e70",
+              "style": 2
+            },
+            "bell_onset": 3.27131175994873,
+            "flaws": [
+              "shadow"
+            ],
+            "human": false,
+            "id": "209463-4",
+            "incident": {
+
+            },
+            "intuition_alarm": true,
+            "job": "教師",
+            "mirror_missing": false,
+            "name": "陳若庭",
+            "opener": {
+              "followup": "我還沒準備好見那個人。先讓我安靜一晚。",
+              "id": "eerie_06",
+              "text": "如果有人問起我，先不要回答。",
+              "tone": "eerie",
+              "weight_human": 2.0,
+              "weight_mimic": 7.0
+            },
+            "opening": "如果有人問起我，先不要回答。",
+            "opening_followup": "我還沒準備好見那個人。先讓我安靜一晚。",
+            "person_id": "209463-4",
+            "personality": "健談、隨和",
+            "prop": {
+              "id": "doll",
+              "name": "娃娃"
+            },
+            "purpose": "參加明日的圖書館書展",
+            "reflection": {
+              "accessory": 1,
+              "coat": "687987",
+              "hair": "655347",
+              "prop": "doll",
+              "skin": "b78e70",
+              "style": 2
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": true,
+            "white_eyes": false
+          },
+          "human": false,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "陳若庭",
+          "note": "",
+          "reason": "shadow",
+          "reward_parts": {
+            "apology": 0,
+            "base": 10,
+            "overtime": 0,
+            "total": 10
+          },
+          "supported": true
+        }
+      ],
+      "resulting_traces": [
+        {
+          "cue": "door",
+          "description": "走廊盡頭的房門半開著，裡面沒有聲音。",
+          "id": "ajar_door",
+          "origin_guest_id": "104734-2",
+          "visible_from_night": 2
+        }
+      ],
+      "returnee": {
+        "anomaly_delay": 15.2190322875977,
+        "answers": {
+          "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+          "工作": "我是維修技師，這次來明日到附近工廠工作。",
+          "心情": "明天要上台，我只好今晚重新寫。",
+          "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+        },
+        "appearance": {
+          "accessory": 2,
+          "coat": "6f7597",
+          "hair": "302a2a",
+          "prop": "folder",
+          "skin": "c59c7b",
+          "style": 0
+        },
+        "bell_onset": 4.54045152664185,
+        "flaws": [],
+        "human": true,
+        "id": "104734-0",
+        "incident": {
+
+        },
+        "intuition_alarm": false,
+        "job": "維修技師",
+        "mirror_missing": false,
+        "name": "黃予恩",
+        "opener": {
+          "followup": "明天要上台，我只好今晚重新寫。",
+          "id": "normal_05",
+          "text": "我把演講稿忘在另一件外套裡了。",
+          "tone": "normal",
+          "weight_human": 8.0,
+          "weight_mimic": 3.0
+        },
+        "opening": "我把演講稿忘在另一件外套裡了。",
+        "opening_followup": "明天要上台，我只好今晚重新寫。",
+        "person_id": "104734-0",
+        "personality": "沉穩、語速慢",
+        "prop": {
+          "id": "folder",
+          "name": "文件袋"
+        },
+        "purpose": "明日到附近工廠工作",
+        "reflection": {
+          "accessory": 2,
+          "coat": "6f7597",
+          "hair": "302a2a",
+          "prop": "folder",
+          "skin": "c59c7b",
+          "style": 0
+        },
+        "return_from_night": 1,
+        "returning": true,
+        "shadow_missing": false,
+        "white_eyes": false
+      },
+      "safety": 100,
+      "score": 50,
+      "seed": 209463,
+      "shop_offers": [
+        {
+          "description": "鏡面直接顯示倒影，不消耗能量。",
+          "effect_target": "mirror_auto",
+          "effect_type": "set",
+          "effect_value": true,
+          "id": "wide_mirror",
+          "max_stacks": 1.0,
+          "name": "廣角鏡",
+          "price": 40.0
+        },
+        {
+          "description": "每晚能量 +1，最多三級。",
+          "effect_target": "energy_bonus",
+          "effect_type": "add",
+          "effect_value": 1.0,
+          "id": "battery",
+          "max_stacks": 3.0,
+          "name": "大電池",
+          "price": 15.0
+        },
+        {
+          "description": "安全損失減半。前晚安全低於 50 時，下晚能量會減 1。",
+          "effect_target": "damage_multiplier",
+          "effect_type": "multiply",
+          "effect_value": 0.5,
+          "id": "fuse",
+          "max_stacks": 1.0,
+          "name": "保險絲",
+          "price": 20.0
+        }
+      ],
+      "start_coins": 0,
+      "story_chapter": {
+        "brief": "昨夜的信封指向你。今晚停電，307 門縫卻透著微光；有人認得阿岑留下的字跡。",
+        "clue": "阿岑承認自己曾因害怕而拒絕所有客人；307 保存著那晚的紙條。",
+        "followup": "我替他修過桌燈。他在紙背寫過：「害怕不是證據。可我那晚，把所有人都趕走了。」那張紙也是從 307 拿出來的。",
+        "id": "letter_2",
+        "opening": "這是阿岑的字。我記得他總把「確定」兩個字寫得很重。",
+        "recap": "阿岑留下的不是偽人名單，而是一個不敢承認的錯誤。",
+        "title": "熄燈之後"
+      },
+      "story_clues": [],
+      "traces": [
+        {
+          "cue": "door",
+          "description": "走廊盡頭的房門半開著，裡面沒有聲音。",
+          "id": "ajar_door",
+          "origin_guest_id": "104734-2",
+          "visible_from_night": 2
+        }
+      ],
+      "upgrades": {
+
+      }
+    },
+    {
+      "coin_gains": 60,
+      "coin_losses": 0,
+      "end_coins": 115,
+      "energy_capacity": 9,
+      "energy_log": [],
+      "energy_remaining": 9,
+      "event": {
+        "description": "今晚有六位客人等待入住。",
+        "energy_modifier": 0.0,
+        "guest_count": 6.0,
+        "id": "night_3",
+        "mimic_probability": 0.45,
+        "name": "客滿夜"
+      },
+      "guests": [
+        {
+          "anomaly_delay": 15.8420295715332,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是研究助理，這次來參加明日的學術活動。",
+            "心情": "我不習慣被陌生人盯著。檢查時我會配合。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 1,
+            "coat": "6f7597",
+            "hair": "262d33",
+            "prop": "folder",
+            "skin": "e2c6a7",
+            "style": 1
+          },
+          "bell_onset": 3.68160820007324,
+          "flaws": [
+            "bell"
+          ],
+          "human": false,
+          "id": "314192-0",
+          "incident": {
+
+          },
+          "intuition_alarm": true,
+          "job": "研究助理",
+          "mirror_missing": false,
+          "name": "徐沐川",
+          "opener": {
+            "followup": "我不習慣被陌生人盯著。檢查時我會配合。",
+            "id": "eerie_01",
+            "text": "請不要一直看我的臉。",
+            "tone": "eerie",
+            "weight_human": 2.0,
+            "weight_mimic": 7.0
+          },
+          "opening": "請不要一直看我的臉。",
+          "opening_followup": "我不習慣被陌生人盯著。檢查時我會配合。",
+          "person_id": "314192-0",
+          "personality": "健談、隨和",
+          "prop": {
+            "id": "folder",
+            "name": "文件袋"
+          },
+          "purpose": "參加明日的學術活動",
+          "reflection": {
+            "accessory": 1,
+            "coat": "6f7597",
+            "hair": "262d33",
+            "prop": "folder",
+            "skin": "e2c6a7",
+            "style": 1
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": false,
+          "white_eyes": true
+        },
+        {
+          "anomaly_delay": 12.4406595230103,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是研究助理，這次來參加明日的學術活動。",
+            "心情": "我出門時很整齊，現在打開就像一場小型災難。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 0,
+            "coat": "8b6374",
+            "hair": "4a352b",
+            "prop": "suitcase",
+            "skin": "d7b592",
+            "style": 0
+          },
+          "bell_onset": 3.06154942512512,
+          "flaws": [],
+          "human": true,
+          "id": "314192-1",
+          "incident": {
+
+          },
+          "intuition_alarm": false,
+          "job": "研究助理",
+          "mirror_missing": false,
+          "name": "江沐川",
+          "opener": {
+            "followup": "我出門時很整齊，現在打開就像一場小型災難。",
+            "id": "funny_07",
+            "text": "你們有不需要整理的行李箱嗎？",
+            "tone": "funny",
+            "weight_human": 4.0,
+            "weight_mimic": 3.0
+          },
+          "opening": "你們有不需要整理的行李箱嗎？",
+          "opening_followup": "我出門時很整齊，現在打開就像一場小型災難。",
+          "person_id": "314192-1",
+          "personality": "健談、隨和",
+          "prop": {
+            "id": "suitcase",
+            "name": "行李箱"
+          },
+          "purpose": "參加明日的學術活動",
+          "reflection": {
+            "accessory": 0,
+            "coat": "8b6374",
+            "hair": "4a352b",
+            "prop": "suitcase",
+            "skin": "d7b592",
+            "style": 0
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": false,
+          "white_eyes": false
+        },
+        {
+          "anomaly_delay": 12.4058113098145,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是研究助理，這次來參加明日的學術活動。",
+            "心情": "它是替朋友保管的。其實挑床的是我。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 1,
+            "coat": "687987",
+            "hair": "655347",
+            "prop": "doll",
+            "skin": "d7b592",
+            "style": 3
+          },
+          "bell_onset": 3.74174237251282,
+          "flaws": [],
+          "human": true,
+          "id": "314192-2",
+          "incident": {
+            "bias": 0.75,
+            "cue": "steps",
+            "description": "走廊響起兩下腳步聲，卻沒有人走出來。",
+            "duration": 5.0,
+            "id": "steps",
+            "trigger": "desk"
+          },
+          "intuition_alarm": false,
+          "job": "研究助理",
+          "mirror_missing": false,
+          "name": "周明遠",
+          "opener": {
+            "followup": "它是替朋友保管的。其實挑床的是我。",
+            "id": "funny_06",
+            "text": "這個娃娃比我還挑床。",
+            "tone": "funny",
+            "weight_human": 4.0,
+            "weight_mimic": 3.0
+          },
+          "opening": "這個娃娃比我還挑床。",
+          "opening_followup": "它是替朋友保管的。其實挑床的是我。",
+          "person_id": "314192-2",
+          "personality": "話少、疲倦",
+          "prop": {
+            "id": "doll",
+            "name": "娃娃"
+          },
+          "purpose": "參加明日的學術活動",
+          "reflection": {
+            "accessory": 1,
+            "coat": "687987",
+            "hair": "655347",
+            "prop": "doll",
+            "skin": "d7b592",
+            "style": 3
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": false,
+          "white_eyes": false
+        },
+        {
+          "anomaly_delay": 12.5585441589355,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是教師，這次來參加明日的圖書館書展。",
+            "心情": "收信的人等了很久。這次我想把話說清楚。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 2,
+            "coat": "776f88",
+            "hair": "302a2a",
+            "prop": "folder",
+            "skin": "e2c6a7",
+            "style": 1
+          },
+          "bell_onset": 2.43259072303772,
+          "flaws": [],
+          "human": true,
+          "id": "314192-3",
+          "incident": {
+
+          },
+          "intuition_alarm": false,
+          "job": "教師",
+          "mirror_missing": false,
+          "name": "梁予恩",
+          "opener": {
+            "followup": "收信的人等了很久。這次我想把話說清楚。",
+            "id": "normal_08",
+            "text": "我想在天亮之前寫完一封信。",
+            "tone": "normal",
+            "weight_human": 8.0,
+            "weight_mimic": 3.0
+          },
+          "opening": "我想在天亮之前寫完一封信。",
+          "opening_followup": "收信的人等了很久。這次我想把話說清楚。",
+          "person_id": "314192-3",
+          "personality": "話少、疲倦",
+          "prop": {
+            "id": "folder",
+            "name": "文件袋"
+          },
+          "purpose": "參加明日的圖書館書展",
+          "reflection": {
+            "accessory": 2,
+            "coat": "776f88",
+            "hair": "302a2a",
+            "prop": "folder",
+            "skin": "e2c6a7",
+            "style": 1
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": false,
+          "white_eyes": false
+        },
+        {
+          "anomaly_delay": 14.2057704925537,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是教師，這次來參加明日的圖書館書展。",
+            "心情": "兩半拼起來是「307，留給那個被我趕出去的人」。我當時在雨裡看見阿岑拿著傘找人；回來時，他手上只剩一把空傘。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 2,
+            "coat": "607c79",
+            "hair": "262d33",
+            "prop": "suitcase",
+            "skin": "e2c6a7",
+            "style": 1
+          },
+          "bell_onset": 3.6288480758667,
+          "flaws": [
+            "mirror"
+          ],
+          "human": false,
+          "id": "314192-4",
+          "incident": {
+
+          },
+          "intuition_alarm": false,
+          "job": "教師",
+          "mirror_missing": false,
+          "name": "葉承安",
+          "opener": {
+            "followup": "兩半拼起來是「307，留給那個被我趕出去的人」。我當時在雨裡看見阿岑拿著傘找人；回來時，他手上只剩一把空傘。",
+            "id": "letter_3",
+            "text": "我撿到另一半信封。你這裡是不是也有一張？",
+            "tone": "normal"
+          },
+          "opening": "我撿到另一半信封。你這裡是不是也有一張？",
+          "opening_followup": "兩半拼起來是「307，留給那個被我趕出去的人」。我當時在雨裡看見阿岑拿著傘找人；回來時，他手上只剩一把空傘。",
+          "person_id": "314192-4",
+          "personality": "沉穩、語速慢",
+          "prop": {
+            "id": "suitcase",
+            "name": "行李箱"
+          },
+          "purpose": "參加明日的圖書館書展",
+          "reflection": {
+            "accessory": 2,
+            "coat": "776f88",
+            "hair": "262d33",
+            "prop": "suitcase",
+            "skin": "e2c6a7",
+            "style": 2
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": false,
+          "story_id": "letter_3",
+          "white_eyes": false
+        },
+        {
+          "anomaly_delay": 15.0878562927246,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是攝影師，這次來拍攝明日的清晨街景。",
+            "心情": "我晚餐只吃了一塊餅乾，現在它開始抗議了。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 1,
+            "coat": "8b6374",
+            "hair": "a7a19a",
+            "prop": "folder",
+            "skin": "c59c7b",
+            "style": 3
+          },
+          "bell_onset": 4.01244735717773,
+          "flaws": [],
+          "human": true,
+          "id": "314192-5",
+          "incident": {
+
+          },
+          "intuition_alarm": true,
+          "job": "攝影師",
+          "mirror_missing": false,
+          "name": "方承安",
+          "opener": {
+            "followup": "我晚餐只吃了一塊餅乾，現在它開始抗議了。",
+            "id": "funny_02",
+            "text": "有沒有不會聽見自己肚子叫的房間？",
+            "tone": "funny",
+            "weight_human": 4.0,
+            "weight_mimic": 3.0
+          },
+          "opening": "有沒有不會聽見自己肚子叫的房間？",
+          "opening_followup": "我晚餐只吃了一塊餅乾，現在它開始抗議了。",
+          "person_id": "314192-5",
+          "personality": "健談、隨和",
+          "prop": {
+            "id": "folder",
+            "name": "文件袋"
+          },
+          "purpose": "拍攝明日的清晨街景",
+          "reflection": {
+            "accessory": 1,
+            "coat": "8b6374",
+            "hair": "a7a19a",
+            "prop": "folder",
+            "skin": "c59c7b",
+            "style": 3
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": false,
+          "white_eyes": false
+        }
+      ],
+      "incidents": [],
+      "income": 60,
+      "low_safety_penalty": 0,
+      "night": 3,
+      "raw_score": 60,
+      "records": [
+        {
+          "allow": false,
+          "base_damage": 0,
+          "coin_change": 10,
+          "coin_reward": 10,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "請不要一直看我的臉。"
+            }
+          ],
+          "correct": true,
+          "damage": 0,
+          "delta": 10,
+          "flaws": [
+            "bell"
+          ],
+          "guest": {
+            "anomaly_delay": 15.8420295715332,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是研究助理，這次來參加明日的學術活動。",
+              "心情": "我不習慣被陌生人盯著。檢查時我會配合。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 1,
+              "coat": "6f7597",
+              "hair": "262d33",
+              "prop": "folder",
+              "skin": "e2c6a7",
+              "style": 1
+            },
+            "bell_onset": 3.68160820007324,
+            "flaws": [
+              "bell"
+            ],
+            "human": false,
+            "id": "314192-0",
+            "incident": {
+
+            },
+            "intuition_alarm": true,
+            "job": "研究助理",
+            "mirror_missing": false,
+            "name": "徐沐川",
+            "opener": {
+              "followup": "我不習慣被陌生人盯著。檢查時我會配合。",
+              "id": "eerie_01",
+              "text": "請不要一直看我的臉。",
+              "tone": "eerie",
+              "weight_human": 2.0,
+              "weight_mimic": 7.0
+            },
+            "opening": "請不要一直看我的臉。",
+            "opening_followup": "我不習慣被陌生人盯著。檢查時我會配合。",
+            "person_id": "314192-0",
+            "personality": "健談、隨和",
+            "prop": {
+              "id": "folder",
+              "name": "文件袋"
+            },
+            "purpose": "參加明日的學術活動",
+            "reflection": {
+              "accessory": 1,
+              "coat": "6f7597",
+              "hair": "262d33",
+              "prop": "folder",
+              "skin": "e2c6a7",
+              "style": 1
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": false,
+            "white_eyes": true
+          },
+          "human": false,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "徐沐川",
+          "note": "",
+          "reason": "bell",
+          "reward_parts": {
+            "apology": 0,
+            "base": 10,
+            "overtime": 0,
+            "total": 10
+          },
+          "supported": true
+        },
+        {
+          "allow": true,
+          "base_damage": 0,
+          "coin_change": 10,
+          "coin_reward": 10,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "你們有不需要整理的行李箱嗎？"
+            }
+          ],
+          "correct": true,
+          "damage": 0,
+          "delta": 10,
+          "flaws": [],
+          "guest": {
+            "anomaly_delay": 12.4406595230103,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是研究助理，這次來參加明日的學術活動。",
+              "心情": "我出門時很整齊，現在打開就像一場小型災難。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 0,
+              "coat": "8b6374",
+              "hair": "4a352b",
+              "prop": "suitcase",
+              "skin": "d7b592",
+              "style": 0
+            },
+            "bell_onset": 3.06154942512512,
+            "flaws": [],
+            "human": true,
+            "id": "314192-1",
+            "incident": {
+
+            },
+            "intuition_alarm": false,
+            "job": "研究助理",
+            "mirror_missing": false,
+            "name": "江沐川",
+            "opener": {
+              "followup": "我出門時很整齊，現在打開就像一場小型災難。",
+              "id": "funny_07",
+              "text": "你們有不需要整理的行李箱嗎？",
+              "tone": "funny",
+              "weight_human": 4.0,
+              "weight_mimic": 3.0
+            },
+            "opening": "你們有不需要整理的行李箱嗎？",
+            "opening_followup": "我出門時很整齊，現在打開就像一場小型災難。",
+            "person_id": "314192-1",
+            "personality": "健談、隨和",
+            "prop": {
+              "id": "suitcase",
+              "name": "行李箱"
+            },
+            "purpose": "參加明日的學術活動",
+            "reflection": {
+              "accessory": 0,
+              "coat": "8b6374",
+              "hair": "4a352b",
+              "prop": "suitcase",
+              "skin": "d7b592",
+              "style": 0
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": false,
+            "white_eyes": false
+          },
+          "human": true,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "江沐川",
+          "note": "",
+          "reason": "",
+          "reward_parts": {
+            "apology": 0,
+            "base": 10,
+            "overtime": 0,
+            "total": 10
+          },
+          "supported": true
+        },
+        {
+          "allow": true,
+          "base_damage": 0,
+          "coin_change": 10,
+          "coin_reward": 10,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "這個娃娃比我還挑床。"
+            }
+          ],
+          "correct": true,
+          "damage": 0,
+          "delta": 10,
+          "flaws": [],
+          "guest": {
+            "anomaly_delay": 12.4058113098145,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是研究助理，這次來參加明日的學術活動。",
+              "心情": "它是替朋友保管的。其實挑床的是我。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 1,
+              "coat": "687987",
+              "hair": "655347",
+              "prop": "doll",
+              "skin": "d7b592",
+              "style": 3
+            },
+            "bell_onset": 3.74174237251282,
+            "flaws": [],
+            "human": true,
+            "id": "314192-2",
+            "incident": {
+              "bias": 0.75,
+              "cue": "steps",
+              "description": "走廊響起兩下腳步聲，卻沒有人走出來。",
+              "duration": 5.0,
+              "id": "steps",
+              "trigger": "desk"
+            },
+            "intuition_alarm": false,
+            "job": "研究助理",
+            "mirror_missing": false,
+            "name": "周明遠",
+            "opener": {
+              "followup": "它是替朋友保管的。其實挑床的是我。",
+              "id": "funny_06",
+              "text": "這個娃娃比我還挑床。",
+              "tone": "funny",
+              "weight_human": 4.0,
+              "weight_mimic": 3.0
+            },
+            "opening": "這個娃娃比我還挑床。",
+            "opening_followup": "它是替朋友保管的。其實挑床的是我。",
+            "person_id": "314192-2",
+            "personality": "話少、疲倦",
+            "prop": {
+              "id": "doll",
+              "name": "娃娃"
+            },
+            "purpose": "參加明日的學術活動",
+            "reflection": {
+              "accessory": 1,
+              "coat": "687987",
+              "hair": "655347",
+              "prop": "doll",
+              "skin": "d7b592",
+              "style": 3
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": false,
+            "white_eyes": false
+          },
+          "human": true,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "周明遠",
+          "note": "",
+          "reason": "",
+          "reward_parts": {
+            "apology": 0,
+            "base": 10,
+            "overtime": 0,
+            "total": 10
+          },
+          "supported": true
+        },
+        {
+          "allow": true,
+          "base_damage": 0,
+          "coin_change": 10,
+          "coin_reward": 10,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "我想在天亮之前寫完一封信。"
+            }
+          ],
+          "correct": true,
+          "damage": 0,
+          "delta": 10,
+          "flaws": [],
+          "guest": {
+            "anomaly_delay": 12.5585441589355,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是教師，這次來參加明日的圖書館書展。",
+              "心情": "收信的人等了很久。這次我想把話說清楚。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 2,
+              "coat": "776f88",
+              "hair": "302a2a",
+              "prop": "folder",
+              "skin": "e2c6a7",
+              "style": 1
+            },
+            "bell_onset": 2.43259072303772,
+            "flaws": [],
+            "human": true,
+            "id": "314192-3",
+            "incident": {
+
+            },
+            "intuition_alarm": false,
+            "job": "教師",
+            "mirror_missing": false,
+            "name": "梁予恩",
+            "opener": {
+              "followup": "收信的人等了很久。這次我想把話說清楚。",
+              "id": "normal_08",
+              "text": "我想在天亮之前寫完一封信。",
+              "tone": "normal",
+              "weight_human": 8.0,
+              "weight_mimic": 3.0
+            },
+            "opening": "我想在天亮之前寫完一封信。",
+            "opening_followup": "收信的人等了很久。這次我想把話說清楚。",
+            "person_id": "314192-3",
+            "personality": "話少、疲倦",
+            "prop": {
+              "id": "folder",
+              "name": "文件袋"
+            },
+            "purpose": "參加明日的圖書館書展",
+            "reflection": {
+              "accessory": 2,
+              "coat": "776f88",
+              "hair": "302a2a",
+              "prop": "folder",
+              "skin": "e2c6a7",
+              "style": 1
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": false,
+            "white_eyes": false
+          },
+          "human": true,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "梁予恩",
+          "note": "",
+          "reason": "",
+          "reward_parts": {
+            "apology": 0,
+            "base": 10,
+            "overtime": 0,
+            "total": 10
+          },
+          "supported": true
+        },
+        {
+          "allow": false,
+          "base_damage": 0,
+          "coin_change": 10,
+          "coin_reward": 10,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "我撿到另一半信封。你這裡是不是也有一張？"
+            }
+          ],
+          "correct": true,
+          "damage": 0,
+          "delta": 10,
+          "flaws": [
+            "mirror"
+          ],
+          "guest": {
+            "anomaly_delay": 14.2057704925537,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是教師，這次來參加明日的圖書館書展。",
+              "心情": "兩半拼起來是「307，留給那個被我趕出去的人」。我當時在雨裡看見阿岑拿著傘找人；回來時，他手上只剩一把空傘。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 2,
+              "coat": "607c79",
+              "hair": "262d33",
+              "prop": "suitcase",
+              "skin": "e2c6a7",
+              "style": 1
+            },
+            "bell_onset": 3.6288480758667,
+            "flaws": [
+              "mirror"
+            ],
+            "human": false,
+            "id": "314192-4",
+            "incident": {
+
+            },
+            "intuition_alarm": false,
+            "job": "教師",
+            "mirror_missing": false,
+            "name": "葉承安",
+            "opener": {
+              "followup": "兩半拼起來是「307，留給那個被我趕出去的人」。我當時在雨裡看見阿岑拿著傘找人；回來時，他手上只剩一把空傘。",
+              "id": "letter_3",
+              "text": "我撿到另一半信封。你這裡是不是也有一張？",
+              "tone": "normal"
+            },
+            "opening": "我撿到另一半信封。你這裡是不是也有一張？",
+            "opening_followup": "兩半拼起來是「307，留給那個被我趕出去的人」。我當時在雨裡看見阿岑拿著傘找人；回來時，他手上只剩一把空傘。",
+            "person_id": "314192-4",
+            "personality": "沉穩、語速慢",
+            "prop": {
+              "id": "suitcase",
+              "name": "行李箱"
+            },
+            "purpose": "參加明日的圖書館書展",
+            "reflection": {
+              "accessory": 2,
+              "coat": "776f88",
+              "hair": "262d33",
+              "prop": "suitcase",
+              "skin": "e2c6a7",
+              "style": 2
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": false,
+            "story_id": "letter_3",
+            "white_eyes": false
+          },
+          "human": false,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "葉承安",
+          "note": "",
+          "reason": "mirror",
+          "reward_parts": {
+            "apology": 0,
+            "base": 10,
+            "overtime": 0,
+            "total": 10
+          },
+          "supported": true
+        },
+        {
+          "allow": true,
+          "base_damage": 0,
+          "coin_change": 10,
+          "coin_reward": 10,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "有沒有不會聽見自己肚子叫的房間？"
+            }
+          ],
+          "correct": true,
+          "damage": 0,
+          "delta": 10,
+          "flaws": [],
+          "guest": {
+            "anomaly_delay": 15.0878562927246,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是攝影師，這次來拍攝明日的清晨街景。",
+              "心情": "我晚餐只吃了一塊餅乾，現在它開始抗議了。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 1,
+              "coat": "8b6374",
+              "hair": "a7a19a",
+              "prop": "folder",
+              "skin": "c59c7b",
+              "style": 3
+            },
+            "bell_onset": 4.01244735717773,
+            "flaws": [],
+            "human": true,
+            "id": "314192-5",
+            "incident": {
+
+            },
+            "intuition_alarm": true,
+            "job": "攝影師",
+            "mirror_missing": false,
+            "name": "方承安",
+            "opener": {
+              "followup": "我晚餐只吃了一塊餅乾，現在它開始抗議了。",
+              "id": "funny_02",
+              "text": "有沒有不會聽見自己肚子叫的房間？",
+              "tone": "funny",
+              "weight_human": 4.0,
+              "weight_mimic": 3.0
+            },
+            "opening": "有沒有不會聽見自己肚子叫的房間？",
+            "opening_followup": "我晚餐只吃了一塊餅乾，現在它開始抗議了。",
+            "person_id": "314192-5",
+            "personality": "健談、隨和",
+            "prop": {
+              "id": "folder",
+              "name": "文件袋"
+            },
+            "purpose": "拍攝明日的清晨街景",
+            "reflection": {
+              "accessory": 1,
+              "coat": "8b6374",
+              "hair": "a7a19a",
+              "prop": "folder",
+              "skin": "c59c7b",
+              "style": 3
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": false,
+            "white_eyes": false
+          },
+          "human": true,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "方承安",
+          "note": "",
+          "reason": "",
+          "reward_parts": {
+            "apology": 0,
+            "base": 10,
+            "overtime": 0,
+            "total": 10
+          },
+          "supported": true
+        }
+      ],
+      "resulting_traces": [
+        {
+          "cue": "door",
+          "description": "走廊盡頭的房門半開著，裡面沒有聲音。",
+          "id": "ajar_door",
+          "origin_guest_id": "104734-2",
+          "visible_from_night": 2
+        }
+      ],
+      "returnee": {
+
+      },
+      "safety": 100,
+      "score": 60,
+      "seed": 314192,
+      "shop_offers": [
+        {
+          "description": "安全損失減半。前晚安全低於 50 時，下晚能量會減 1。",
+          "effect_target": "damage_multiplier",
+          "effect_type": "multiply",
+          "effect_value": 0.5,
+          "id": "fuse",
+          "max_stacks": 1.0,
+          "name": "保險絲",
+          "price": 20.0
+        },
+        {
+          "description": "延遲反應的觀察窗口由六秒延長至十秒；回看只保留實際觀察。",
+          "effect_target": "bell_duration",
+          "effect_type": "add",
+          "effect_value": 4.0,
+          "id": "silent_bell",
+          "max_stacks": 1.0,
+          "name": "靜音鈴",
+          "price": 10.0
+        },
+        {
+          "description": "判對且依據成立時額外獲得 3 金幣。",
+          "effect_target": "correct_bonus",
+          "effect_type": "add",
+          "effect_value": 3.0,
+          "id": "overtime",
+          "max_stacks": 1.0,
+          "name": "加班費",
+          "price": 25.0
+        }
+      ],
+      "start_coins": 55,
+      "story_chapter": {
+        "brief": "客滿的夜裡，307 仍沒有安排入住。信封的另一半，可能就在今晚客人手上。",
+        "clue": "307 是阿岑想留給誤拒住客的房間。他曾離開櫃檯去找那個人。",
+        "followup": "兩半拼起來是「307，留給那個被我趕出去的人」。我當時在雨裡看見阿岑拿著傘找人；回來時，他手上只剩一把空傘。",
+        "id": "letter_3",
+        "opening": "我撿到另一半信封。你這裡是不是也有一張？",
+        "recap": "那扇門一直空著，不是因為不能住，而是阿岑在等一個人回來。",
+        "title": "沒有住客的房間"
+      },
+      "story_clues": [],
+      "traces": [
+        {
+          "cue": "door",
+          "description": "走廊盡頭的房門半開著，裡面沒有聲音。",
+          "id": "ajar_door",
+          "origin_guest_id": "104734-2",
+          "visible_from_night": 2
+        }
+      ],
+      "upgrades": {
+
+      }
+    },
+    {
+      "coin_gains": 50,
+      "coin_losses": 0,
+      "end_coins": 165,
+      "energy_capacity": 8,
+      "energy_log": [],
+      "energy_remaining": 8,
+      "event": {
+        "description": "今晚偽人出現機率提高。",
+        "energy_modifier": 0.0,
+        "guest_count": 5.0,
+        "id": "night_4",
+        "mimic_probability": 0.6,
+        "name": "偽人潮"
+      },
+      "guests": [
+        {
+          "anomaly_delay": 10.7686128616333,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是教師，這次來參加明日的圖書館書展。",
+            "心情": "它是替朋友保管的。其實挑床的是我。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 0,
+            "coat": "9a735d",
+            "hair": "302a2a",
+            "prop": "camera",
+            "skin": "d7b592",
+            "style": 1
+          },
+          "bell_onset": 4.23325490951538,
+          "flaws": [],
+          "human": true,
+          "id": "418921-0",
+          "incident": {
+
+          },
+          "intuition_alarm": false,
+          "job": "教師",
+          "mirror_missing": false,
+          "name": "沈哲宇",
+          "opener": {
+            "followup": "它是替朋友保管的。其實挑床的是我。",
+            "id": "funny_06",
+            "text": "這個娃娃比我還挑床。",
+            "tone": "funny",
+            "weight_human": 4.0,
+            "weight_mimic": 3.0
+          },
+          "opening": "這個娃娃比我還挑床。",
+          "opening_followup": "它是替朋友保管的。其實挑床的是我。",
+          "person_id": "418921-0",
+          "personality": "禮貌、謹慎",
+          "prop": {
+            "id": "camera",
+            "name": "相機"
+          },
+          "purpose": "參加明日的圖書館書展",
+          "reflection": {
+            "accessory": 0,
+            "coat": "9a735d",
+            "hair": "302a2a",
+            "prop": "camera",
+            "skin": "d7b592",
+            "style": 1
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": false,
+          "white_eyes": false
+        },
+        {
+          "anomaly_delay": 15.6923694610596,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是護理師，這次來輪班後休息。",
+            "心情": "我們談判了半小時，最後我把帳篷讓給牠們。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 2,
+            "coat": "8c8a65",
+            "hair": "a7a19a",
+            "prop": "doll",
+            "skin": "b78e70",
+            "style": 1
+          },
+          "bell_onset": 3.30351829528809,
+          "flaws": [
+            "bell"
+          ],
+          "human": false,
+          "id": "418921-1",
+          "incident": {
+
+          },
+          "intuition_alarm": true,
+          "job": "護理師",
+          "mirror_missing": false,
+          "name": "梁家佑",
+          "opener": {
+            "followup": "我們談判了半小時，最後我把帳篷讓給牠們。",
+            "id": "funny_08",
+            "text": "我本來想露營，蚊子不同意。",
+            "tone": "funny",
+            "weight_human": 4.0,
+            "weight_mimic": 3.0
+          },
+          "opening": "我本來想露營，蚊子不同意。",
+          "opening_followup": "我們談判了半小時，最後我把帳篷讓給牠們。",
+          "person_id": "418921-1",
+          "personality": "緊張、容易停頓",
+          "prop": {
+            "id": "doll",
+            "name": "娃娃"
+          },
+          "purpose": "輪班後休息",
+          "reflection": {
+            "accessory": 2,
+            "coat": "8c8a65",
+            "hair": "a7a19a",
+            "prop": "doll",
+            "skin": "b78e70",
+            "style": 1
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": false,
+          "white_eyes": true
+        },
+        {
+          "anomaly_delay": 14.4887428283691,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是攝影師，這次來拍攝明日的清晨街景。",
+            "心情": "夢裡接下來發生什麼，我醒來就忘了。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 2,
+            "coat": "607c79",
+            "hair": "302a2a",
+            "prop": "umbrella",
+            "skin": "b78e70",
+            "style": 0
+          },
+          "bell_onset": 4.8665246963501,
+          "flaws": [
+            "shadow"
+          ],
+          "human": false,
+          "id": "418921-2",
+          "incident": {
+
+          },
+          "intuition_alarm": true,
+          "job": "攝影師",
+          "mirror_missing": false,
+          "name": "周予恩",
+          "opener": {
+            "followup": "夢裡接下來發生什麼，我醒來就忘了。",
+            "id": "eerie_04",
+            "text": "我夢過這個櫃檯，連那盞燈都一樣。",
+            "tone": "eerie",
+            "weight_human": 2.0,
+            "weight_mimic": 7.0
+          },
+          "opening": "我夢過這個櫃檯，連那盞燈都一樣。",
+          "opening_followup": "夢裡接下來發生什麼，我醒來就忘了。",
+          "person_id": "418921-2",
+          "personality": "健談、隨和",
+          "prop": {
+            "id": "umbrella",
+            "name": "濕傘"
+          },
+          "purpose": "拍攝明日的清晨街景",
+          "reflection": {
+            "accessory": 2,
+            "coat": "607c79",
+            "hair": "302a2a",
+            "prop": "umbrella",
+            "skin": "b78e70",
+            "style": 0
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": true,
+          "white_eyes": false
+        },
+        {
+          "anomaly_delay": 11.1807270050049,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是業務員，這次來明日拜訪市區客戶。",
+            "心情": "收信的人等了很久。這次我想把話說清楚。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 2,
+            "coat": "687987",
+            "hair": "4a352b",
+            "prop": "folder",
+            "skin": "b78e70",
+            "style": 1
+          },
+          "bell_onset": 3.98618698120117,
+          "flaws": [
+            "bell"
+          ],
+          "human": false,
+          "id": "418921-3",
+          "incident": {
+
+          },
+          "intuition_alarm": true,
+          "job": "業務員",
+          "mirror_missing": false,
+          "name": "周哲宇",
+          "opener": {
+            "followup": "收信的人等了很久。這次我想把話說清楚。",
+            "id": "normal_08",
+            "text": "我想在天亮之前寫完一封信。",
+            "tone": "normal",
+            "weight_human": 8.0,
+            "weight_mimic": 3.0
+          },
+          "opening": "我想在天亮之前寫完一封信。",
+          "opening_followup": "收信的人等了很久。這次我想把話說清楚。",
+          "person_id": "418921-3",
+          "personality": "禮貌、謹慎",
+          "prop": {
+            "id": "folder",
+            "name": "文件袋"
+          },
+          "purpose": "明日拜訪市區客戶",
+          "reflection": {
+            "accessory": 2,
+            "coat": "687987",
+            "hair": "4a352b",
+            "prop": "folder",
+            "skin": "b78e70",
+            "style": 1
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": false,
+          "white_eyes": true
+        },
+        {
+          "anomaly_delay": 11.3439178466797,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是旅人，這次來在這座城市停留一晚。",
+            "心情": "他說：「別為了證明昨天沒錯，連今天也不肯看清楚。」他把 307 的鑰匙放回櫃檯，沒有說自己會回來。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 1,
+            "coat": "776f88",
+            "hair": "4a352b",
+            "prop": "folder",
+            "skin": "b78e70",
+            "style": 0
+          },
+          "bell_onset": 4.15012168884277,
+          "flaws": [],
+          "human": true,
+          "id": "418921-4",
+          "incident": {
+            "bias": 0.35,
+            "cue": "creak",
+            "description": "牆內傳來一聲喀噠，客人也轉頭找聲音。",
+            "duration": 5.0,
+            "id": "clock",
+            "trigger": "desk"
+          },
+          "intuition_alarm": false,
+          "job": "旅人",
+          "mirror_missing": false,
+          "name": "吳庭瑄",
+          "opener": {
+            "followup": "他說：「別為了證明昨天沒錯，連今天也不肯看清楚。」他把 307 的鑰匙放回櫃檯，沒有說自己會回來。",
+            "id": "letter_4",
+            "text": "阿岑請我帶一句話：如果那個人再敲門，請讓他重新檢查。",
+            "tone": "normal"
+          },
+          "opening": "阿岑請我帶一句話：如果那個人再敲門，請讓他重新檢查。",
+          "opening_followup": "他說：「別為了證明昨天沒錯，連今天也不肯看清楚。」他把 307 的鑰匙放回櫃檯，沒有說自己會回來。",
+          "person_id": "418921-4",
+          "personality": "急著休息，但願意配合",
+          "prop": {
+            "id": "folder",
+            "name": "文件袋"
+          },
+          "purpose": "在這座城市停留一晚",
+          "reflection": {
+            "accessory": 1,
+            "coat": "776f88",
+            "hair": "4a352b",
+            "prop": "folder",
+            "skin": "b78e70",
+            "style": 0
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": false,
+          "story_id": "letter_4",
+          "white_eyes": false
+        }
+      ],
+      "incidents": [],
+      "income": 50,
+      "low_safety_penalty": 0,
+      "night": 4,
+      "raw_score": 50,
+      "records": [
+        {
+          "allow": true,
+          "base_damage": 0,
+          "coin_change": 10,
+          "coin_reward": 10,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "這個娃娃比我還挑床。"
+            }
+          ],
+          "correct": true,
+          "damage": 0,
+          "delta": 10,
+          "flaws": [],
+          "guest": {
+            "anomaly_delay": 10.7686128616333,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是教師，這次來參加明日的圖書館書展。",
+              "心情": "它是替朋友保管的。其實挑床的是我。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 0,
+              "coat": "9a735d",
+              "hair": "302a2a",
+              "prop": "camera",
+              "skin": "d7b592",
+              "style": 1
+            },
+            "bell_onset": 4.23325490951538,
+            "flaws": [],
+            "human": true,
+            "id": "418921-0",
+            "incident": {
+
+            },
+            "intuition_alarm": false,
+            "job": "教師",
+            "mirror_missing": false,
+            "name": "沈哲宇",
+            "opener": {
+              "followup": "它是替朋友保管的。其實挑床的是我。",
+              "id": "funny_06",
+              "text": "這個娃娃比我還挑床。",
+              "tone": "funny",
+              "weight_human": 4.0,
+              "weight_mimic": 3.0
+            },
+            "opening": "這個娃娃比我還挑床。",
+            "opening_followup": "它是替朋友保管的。其實挑床的是我。",
+            "person_id": "418921-0",
+            "personality": "禮貌、謹慎",
+            "prop": {
+              "id": "camera",
+              "name": "相機"
+            },
+            "purpose": "參加明日的圖書館書展",
+            "reflection": {
+              "accessory": 0,
+              "coat": "9a735d",
+              "hair": "302a2a",
+              "prop": "camera",
+              "skin": "d7b592",
+              "style": 1
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": false,
+            "white_eyes": false
+          },
+          "human": true,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "沈哲宇",
+          "note": "",
+          "reason": "",
+          "reward_parts": {
+            "apology": 0,
+            "base": 10,
+            "overtime": 0,
+            "total": 10
+          },
+          "supported": true
+        },
+        {
+          "allow": false,
+          "base_damage": 0,
+          "coin_change": 10,
+          "coin_reward": 10,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "我本來想露營，蚊子不同意。"
+            }
+          ],
+          "correct": true,
+          "damage": 0,
+          "delta": 10,
+          "flaws": [
+            "bell"
+          ],
+          "guest": {
+            "anomaly_delay": 15.6923694610596,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是護理師，這次來輪班後休息。",
+              "心情": "我們談判了半小時，最後我把帳篷讓給牠們。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 2,
+              "coat": "8c8a65",
+              "hair": "a7a19a",
+              "prop": "doll",
+              "skin": "b78e70",
+              "style": 1
+            },
+            "bell_onset": 3.30351829528809,
+            "flaws": [
+              "bell"
+            ],
+            "human": false,
+            "id": "418921-1",
+            "incident": {
+
+            },
+            "intuition_alarm": true,
+            "job": "護理師",
+            "mirror_missing": false,
+            "name": "梁家佑",
+            "opener": {
+              "followup": "我們談判了半小時，最後我把帳篷讓給牠們。",
+              "id": "funny_08",
+              "text": "我本來想露營，蚊子不同意。",
+              "tone": "funny",
+              "weight_human": 4.0,
+              "weight_mimic": 3.0
+            },
+            "opening": "我本來想露營，蚊子不同意。",
+            "opening_followup": "我們談判了半小時，最後我把帳篷讓給牠們。",
+            "person_id": "418921-1",
+            "personality": "緊張、容易停頓",
+            "prop": {
+              "id": "doll",
+              "name": "娃娃"
+            },
+            "purpose": "輪班後休息",
+            "reflection": {
+              "accessory": 2,
+              "coat": "8c8a65",
+              "hair": "a7a19a",
+              "prop": "doll",
+              "skin": "b78e70",
+              "style": 1
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": false,
+            "white_eyes": true
+          },
+          "human": false,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "梁家佑",
+          "note": "",
+          "reason": "bell",
+          "reward_parts": {
+            "apology": 0,
+            "base": 10,
+            "overtime": 0,
+            "total": 10
+          },
+          "supported": true
+        },
+        {
+          "allow": false,
+          "base_damage": 0,
+          "coin_change": 10,
+          "coin_reward": 10,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "我夢過這個櫃檯，連那盞燈都一樣。"
+            }
+          ],
+          "correct": true,
+          "damage": 0,
+          "delta": 10,
+          "flaws": [
+            "shadow"
+          ],
+          "guest": {
+            "anomaly_delay": 14.4887428283691,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是攝影師，這次來拍攝明日的清晨街景。",
+              "心情": "夢裡接下來發生什麼，我醒來就忘了。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 2,
+              "coat": "607c79",
+              "hair": "302a2a",
+              "prop": "umbrella",
+              "skin": "b78e70",
+              "style": 0
+            },
+            "bell_onset": 4.8665246963501,
+            "flaws": [
+              "shadow"
+            ],
+            "human": false,
+            "id": "418921-2",
+            "incident": {
+
+            },
+            "intuition_alarm": true,
+            "job": "攝影師",
+            "mirror_missing": false,
+            "name": "周予恩",
+            "opener": {
+              "followup": "夢裡接下來發生什麼，我醒來就忘了。",
+              "id": "eerie_04",
+              "text": "我夢過這個櫃檯，連那盞燈都一樣。",
+              "tone": "eerie",
+              "weight_human": 2.0,
+              "weight_mimic": 7.0
+            },
+            "opening": "我夢過這個櫃檯，連那盞燈都一樣。",
+            "opening_followup": "夢裡接下來發生什麼，我醒來就忘了。",
+            "person_id": "418921-2",
+            "personality": "健談、隨和",
+            "prop": {
+              "id": "umbrella",
+              "name": "濕傘"
+            },
+            "purpose": "拍攝明日的清晨街景",
+            "reflection": {
+              "accessory": 2,
+              "coat": "607c79",
+              "hair": "302a2a",
+              "prop": "umbrella",
+              "skin": "b78e70",
+              "style": 0
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": true,
+            "white_eyes": false
+          },
+          "human": false,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "周予恩",
+          "note": "",
+          "reason": "shadow",
+          "reward_parts": {
+            "apology": 0,
+            "base": 10,
+            "overtime": 0,
+            "total": 10
+          },
+          "supported": true
+        },
+        {
+          "allow": false,
+          "base_damage": 0,
+          "coin_change": 10,
+          "coin_reward": 10,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "我想在天亮之前寫完一封信。"
+            }
+          ],
+          "correct": true,
+          "damage": 0,
+          "delta": 10,
+          "flaws": [
+            "bell"
+          ],
+          "guest": {
+            "anomaly_delay": 11.1807270050049,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是業務員，這次來明日拜訪市區客戶。",
+              "心情": "收信的人等了很久。這次我想把話說清楚。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 2,
+              "coat": "687987",
+              "hair": "4a352b",
+              "prop": "folder",
+              "skin": "b78e70",
+              "style": 1
+            },
+            "bell_onset": 3.98618698120117,
+            "flaws": [
+              "bell"
+            ],
+            "human": false,
+            "id": "418921-3",
+            "incident": {
+
+            },
+            "intuition_alarm": true,
+            "job": "業務員",
+            "mirror_missing": false,
+            "name": "周哲宇",
+            "opener": {
+              "followup": "收信的人等了很久。這次我想把話說清楚。",
+              "id": "normal_08",
+              "text": "我想在天亮之前寫完一封信。",
+              "tone": "normal",
+              "weight_human": 8.0,
+              "weight_mimic": 3.0
+            },
+            "opening": "我想在天亮之前寫完一封信。",
+            "opening_followup": "收信的人等了很久。這次我想把話說清楚。",
+            "person_id": "418921-3",
+            "personality": "禮貌、謹慎",
+            "prop": {
+              "id": "folder",
+              "name": "文件袋"
+            },
+            "purpose": "明日拜訪市區客戶",
+            "reflection": {
+              "accessory": 2,
+              "coat": "687987",
+              "hair": "4a352b",
+              "prop": "folder",
+              "skin": "b78e70",
+              "style": 1
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": false,
+            "white_eyes": true
+          },
+          "human": false,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "周哲宇",
+          "note": "",
+          "reason": "bell",
+          "reward_parts": {
+            "apology": 0,
+            "base": 10,
+            "overtime": 0,
+            "total": 10
+          },
+          "supported": true
+        },
+        {
+          "allow": true,
+          "base_damage": 0,
+          "coin_change": 10,
+          "coin_reward": 10,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "阿岑請我帶一句話：如果那個人再敲門，請讓他重新檢查。"
+            }
+          ],
+          "correct": true,
+          "damage": 0,
+          "delta": 10,
+          "flaws": [],
+          "guest": {
+            "anomaly_delay": 11.3439178466797,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是旅人，這次來在這座城市停留一晚。",
+              "心情": "他說：「別為了證明昨天沒錯，連今天也不肯看清楚。」他把 307 的鑰匙放回櫃檯，沒有說自己會回來。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 1,
+              "coat": "776f88",
+              "hair": "4a352b",
+              "prop": "folder",
+              "skin": "b78e70",
+              "style": 0
+            },
+            "bell_onset": 4.15012168884277,
+            "flaws": [],
+            "human": true,
+            "id": "418921-4",
+            "incident": {
+              "bias": 0.35,
+              "cue": "creak",
+              "description": "牆內傳來一聲喀噠，客人也轉頭找聲音。",
+              "duration": 5.0,
+              "id": "clock",
+              "trigger": "desk"
+            },
+            "intuition_alarm": false,
+            "job": "旅人",
+            "mirror_missing": false,
+            "name": "吳庭瑄",
+            "opener": {
+              "followup": "他說：「別為了證明昨天沒錯，連今天也不肯看清楚。」他把 307 的鑰匙放回櫃檯，沒有說自己會回來。",
+              "id": "letter_4",
+              "text": "阿岑請我帶一句話：如果那個人再敲門，請讓他重新檢查。",
+              "tone": "normal"
+            },
+            "opening": "阿岑請我帶一句話：如果那個人再敲門，請讓他重新檢查。",
+            "opening_followup": "他說：「別為了證明昨天沒錯，連今天也不肯看清楚。」他把 307 的鑰匙放回櫃檯，沒有說自己會回來。",
+            "person_id": "418921-4",
+            "personality": "急著休息，但願意配合",
+            "prop": {
+              "id": "folder",
+              "name": "文件袋"
+            },
+            "purpose": "在這座城市停留一晚",
+            "reflection": {
+              "accessory": 1,
+              "coat": "776f88",
+              "hair": "4a352b",
+              "prop": "folder",
+              "skin": "b78e70",
+              "style": 0
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": false,
+            "story_id": "letter_4",
+            "white_eyes": false
+          },
+          "human": true,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "吳庭瑄",
+          "note": "",
+          "reason": "",
+          "reward_parts": {
+            "apology": 0,
+            "base": 10,
+            "overtime": 0,
+            "total": 10
+          },
+          "supported": true
+        }
+      ],
+      "resulting_traces": [
+        {
+          "cue": "door",
+          "description": "走廊盡頭的房門半開著，裡面沒有聲音。",
+          "id": "ajar_door",
+          "origin_guest_id": "104734-2",
+          "visible_from_night": 2
+        }
+      ],
+      "returnee": {
+
+      },
+      "safety": 100,
+      "score": 50,
+      "seed": 418921,
+      "shop_offers": [
+        {
+          "description": "每晚一次，耗 1 能量。約 15% 誤報或漏報，兩種提示都不是證據。",
+          "effect_target": "intuition_uses",
+          "effect_type": "add",
+          "effect_value": 1.0,
+          "id": "intuition",
+          "max_stacks": 1.0,
+          "name": "直覺",
+          "price": 50.0
+        },
+        {
+          "description": "執行檢查燈不消耗能量。",
+          "effect_target": "shadow_cost",
+          "effect_type": "set",
+          "effect_value": 0.0,
+          "id": "bulb",
+          "max_stacks": 1.0,
+          "name": "強力燈泡",
+          "price": 40.0
+        },
+        {
+          "description": "每晚能量 +1，最多三級。",
+          "effect_target": "energy_bonus",
+          "effect_type": "add",
+          "effect_value": 1.0,
+          "id": "battery",
+          "max_stacks": 3.0,
+          "name": "大電池",
+          "price": 15.0
+        }
+      ],
+      "start_coins": 115,
+      "story_chapter": {
+        "brief": "走廊的腳步更密了。你已知道阿岑為何留下空房，卻還不知道他去了哪裡。",
+        "clue": "阿岑交回鑰匙，請下一位夜班員重新看待回來的人；補救不能取代檢查。",
+        "followup": "他說：「別為了證明昨天沒錯，連今天也不肯看清楚。」他把 307 的鑰匙放回櫃檯，沒有說自己會回來。",
+        "id": "letter_4",
+        "opening": "阿岑請我帶一句話：如果那個人再敲門，請讓他重新檢查。",
+        "recap": "你可以給人第二次機會，但不必省略任何一條守則。",
+        "title": "第二次敲門"
+      },
+      "story_clues": [],
+      "traces": [
+        {
+          "cue": "door",
+          "description": "走廊盡頭的房門半開著，裡面沒有聲音。",
+          "id": "ajar_door",
+          "origin_guest_id": "104734-2",
+          "visible_from_night": 2
+        }
+      ],
+      "upgrades": {
+
+      }
+    },
+    {
+      "coin_gains": 50,
+      "coin_losses": 0,
+      "end_coins": 215,
+      "energy_capacity": 9,
+      "energy_log": [],
+      "energy_remaining": 9,
+      "event": {
+        "description": "備用電源恢復，今晚基礎能量增加 1。",
+        "energy_modifier": 1.0,
+        "guest_count": 5.0,
+        "id": "night_5",
+        "mimic_probability": 0.5,
+        "name": "最後一晚"
+      },
+      "guests": [
+        {
+          "anomaly_delay": 11.8143367767334,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是插畫家，這次來拜訪住在附近的朋友。",
+            "心情": "我答應一位朋友，替他看看這座城市的日出。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 0,
+            "coat": "776f88",
+            "hair": "302a2a",
+            "prop": "flowers",
+            "skin": "b78e70",
+            "style": 0
+          },
+          "bell_onset": 4.32952833175659,
+          "flaws": [],
+          "human": true,
+          "id": "523650-0",
+          "incident": {
+            "bias": 0.5,
+            "cue": "flicker",
+            "description": "大廳的燈閃了一下；檢查工具仍正常運作。",
+            "duration": 5.0,
+            "id": "flicker",
+            "trigger": "desk"
+          },
+          "intuition_alarm": false,
+          "job": "插畫家",
+          "mirror_missing": false,
+          "name": "林子謙",
+          "opener": {
+            "followup": "我答應一位朋友，替他看看這座城市的日出。",
+            "id": "normal_02",
+            "text": "請給我一間能看見日出的房間。",
+            "tone": "normal",
+            "weight_human": 8.0,
+            "weight_mimic": 3.0
+          },
+          "opening": "請給我一間能看見日出的房間。",
+          "opening_followup": "我答應一位朋友，替他看看這座城市的日出。",
+          "person_id": "523650-0",
+          "personality": "急著休息，但願意配合",
+          "prop": {
+            "id": "flowers",
+            "name": "花束"
+          },
+          "purpose": "拜訪住在附近的朋友",
+          "reflection": {
+            "accessory": 0,
+            "coat": "776f88",
+            "hair": "302a2a",
+            "prop": "flowers",
+            "skin": "b78e70",
+            "style": 0
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": false,
+          "white_eyes": false
+        },
+        {
+          "anomaly_delay": 11.0181560516357,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是攝影師，這次來拍攝明日的清晨街景。",
+            "心情": "出門前練了很多次怎麼辦入住，現在還是忘了一半。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 2,
+            "coat": "8c8a65",
+            "hair": "4a352b",
+            "prop": "umbrella",
+            "skin": "b78e70",
+            "style": 0
+          },
+          "bell_onset": 2.41601228713989,
+          "flaws": [],
+          "human": true,
+          "id": "523650-1",
+          "incident": {
+
+          },
+          "intuition_alarm": false,
+          "job": "攝影師",
+          "mirror_missing": false,
+          "name": "林雨晴",
+          "opener": {
+            "followup": "出門前練了很多次怎麼辦入住，現在還是忘了一半。",
+            "id": "normal_04",
+            "text": "我第一次一個人出遠門。",
+            "tone": "normal",
+            "weight_human": 8.0,
+            "weight_mimic": 3.0
+          },
+          "opening": "我第一次一個人出遠門。",
+          "opening_followup": "出門前練了很多次怎麼辦入住，現在還是忘了一半。",
+          "person_id": "523650-1",
+          "personality": "緊張、容易停頓",
+          "prop": {
+            "id": "umbrella",
+            "name": "濕傘"
+          },
+          "purpose": "拍攝明日的清晨街景",
+          "reflection": {
+            "accessory": 2,
+            "coat": "8c8a65",
+            "hair": "4a352b",
+            "prop": "umbrella",
+            "skin": "b78e70",
+            "style": 0
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": false,
+          "white_eyes": false
+        },
+        {
+          "anomaly_delay": 13.5689191818237,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是研究助理，這次來參加明日的學術活動。",
+            "心情": "裡面的發條玩具老是自己鬆開。我一直沒修好。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 0,
+            "coat": "776f88",
+            "hair": "262d33",
+            "prop": "umbrella",
+            "skin": "d7b592",
+            "style": 2
+          },
+          "bell_onset": 3.0643036365509,
+          "flaws": [
+            "mirror"
+          ],
+          "human": false,
+          "id": "523650-2",
+          "incident": {
+            "bias": 0.65,
+            "cue": "tap",
+            "description": "行李附近傳來輕輕的敲擊聲，隨即安靜下來。",
+            "duration": 5.0,
+            "id": "suitcase",
+            "trigger": "desk"
+          },
+          "intuition_alarm": true,
+          "job": "研究助理",
+          "mirror_missing": true,
+          "name": "蘇佩珊",
+          "opener": {
+            "followup": "裡面的發條玩具老是自己鬆開。我一直沒修好。",
+            "id": "eerie_02",
+            "text": "我的行李箱裡有東西在動，不用管它。",
+            "tone": "eerie",
+            "weight_human": 2.0,
+            "weight_mimic": 7.0
+          },
+          "opening": "我的行李箱裡有東西在動，不用管它。",
+          "opening_followup": "裡面的發條玩具老是自己鬆開。我一直沒修好。",
+          "person_id": "523650-2",
+          "personality": "健談、隨和",
+          "prop": {
+            "id": "umbrella",
+            "name": "濕傘"
+          },
+          "purpose": "參加明日的學術活動",
+          "reflection": {
+            "accessory": 0,
+            "coat": "776f88",
+            "hair": "262d33",
+            "prop": "umbrella",
+            "skin": "d7b592",
+            "style": 2
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": false,
+          "white_eyes": false
+        },
+        {
+          "anomaly_delay": 13.362979888916,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是護理師，這次來輪班後休息。",
+            "心情": "它是替朋友保管的。其實挑床的是我。",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 2,
+            "coat": "607c79",
+            "hair": "655347",
+            "prop": "suitcase",
+            "skin": "d7b592",
+            "style": 3
+          },
+          "bell_onset": 2.07862520217896,
+          "flaws": [
+            "bell",
+            "shadow"
+          ],
+          "human": false,
+          "id": "523650-3",
+          "incident": {
+
+          },
+          "intuition_alarm": true,
+          "job": "護理師",
+          "mirror_missing": false,
+          "name": "蘇思澄",
+          "opener": {
+            "followup": "它是替朋友保管的。其實挑床的是我。",
+            "id": "funny_06",
+            "text": "這個娃娃比我還挑床。",
+            "tone": "funny",
+            "weight_human": 4.0,
+            "weight_mimic": 3.0
+          },
+          "opening": "這個娃娃比我還挑床。",
+          "opening_followup": "它是替朋友保管的。其實挑床的是我。",
+          "person_id": "523650-3",
+          "personality": "健談、隨和",
+          "prop": {
+            "id": "suitcase",
+            "name": "行李箱"
+          },
+          "purpose": "輪班後休息",
+          "reflection": {
+            "accessory": 2,
+            "coat": "607c79",
+            "hair": "655347",
+            "prop": "suitcase",
+            "skin": "d7b592",
+            "style": 3
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": true,
+          "white_eyes": true
+        },
+        {
+          "anomaly_delay": 12.9179792404175,
+          "answers": {
+            "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+            "工作": "我是插畫家，這次來拜訪住在附近的朋友。",
+            "心情": "「我沒有消失在 307 裡。我離開旅館，去把那句對不起當面說完。房間留著，決定交給你。不要因為我犯過錯，就把每一次敲門都當成威脅。——阿岑」",
+            "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+          },
+          "appearance": {
+            "accessory": 0,
+            "coat": "687987",
+            "hair": "a7a19a",
+            "prop": "doll",
+            "skin": "b78e70",
+            "style": 2
+          },
+          "bell_onset": 3.63740396499634,
+          "flaws": [
+            "mirror",
+            "shadow"
+          ],
+          "human": false,
+          "id": "523650-4",
+          "incident": {
+
+          },
+          "intuition_alarm": true,
+          "job": "插畫家",
+          "mirror_missing": false,
+          "name": "程宜蓁",
+          "opener": {
+            "followup": "「我沒有消失在 307 裡。我離開旅館，去把那句對不起當面說完。房間留著，決定交給你。不要因為我犯過錯，就把每一次敲門都當成威脅。——阿岑」",
+            "id": "letter_5",
+            "text": "這是信的最後一頁。阿岑說，請等天亮再替他收好。",
+            "tone": "normal"
+          },
+          "opening": "這是信的最後一頁。阿岑說，請等天亮再替他收好。",
+          "opening_followup": "「我沒有消失在 307 裡。我離開旅館，去把那句對不起當面說完。房間留著，決定交給你。不要因為我犯過錯，就把每一次敲門都當成威脅。——阿岑」",
+          "person_id": "523650-4",
+          "personality": "禮貌、謹慎",
+          "prop": {
+            "id": "doll",
+            "name": "娃娃"
+          },
+          "purpose": "拜訪住在附近的朋友",
+          "reflection": {
+            "accessory": 0,
+            "coat": "8b6374",
+            "hair": "a7a19a",
+            "prop": "doll",
+            "skin": "b78e70",
+            "style": 3
+          },
+          "return_from_night": 0,
+          "returning": false,
+          "shadow_missing": true,
+          "story_id": "letter_5",
+          "white_eyes": false
+        }
+      ],
+      "incidents": [],
+      "income": 50,
+      "low_safety_penalty": 0,
+      "night": 5,
+      "raw_score": 50,
+      "records": [
+        {
+          "allow": true,
+          "base_damage": 0,
+          "coin_change": 10,
+          "coin_reward": 10,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "請給我一間能看見日出的房間。"
+            }
+          ],
+          "correct": true,
+          "damage": 0,
+          "delta": 10,
+          "flaws": [],
+          "guest": {
+            "anomaly_delay": 11.8143367767334,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是插畫家，這次來拜訪住在附近的朋友。",
+              "心情": "我答應一位朋友，替他看看這座城市的日出。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 0,
+              "coat": "776f88",
+              "hair": "302a2a",
+              "prop": "flowers",
+              "skin": "b78e70",
+              "style": 0
+            },
+            "bell_onset": 4.32952833175659,
+            "flaws": [],
+            "human": true,
+            "id": "523650-0",
+            "incident": {
+              "bias": 0.5,
+              "cue": "flicker",
+              "description": "大廳的燈閃了一下；檢查工具仍正常運作。",
+              "duration": 5.0,
+              "id": "flicker",
+              "trigger": "desk"
+            },
+            "intuition_alarm": false,
+            "job": "插畫家",
+            "mirror_missing": false,
+            "name": "林子謙",
+            "opener": {
+              "followup": "我答應一位朋友，替他看看這座城市的日出。",
+              "id": "normal_02",
+              "text": "請給我一間能看見日出的房間。",
+              "tone": "normal",
+              "weight_human": 8.0,
+              "weight_mimic": 3.0
+            },
+            "opening": "請給我一間能看見日出的房間。",
+            "opening_followup": "我答應一位朋友，替他看看這座城市的日出。",
+            "person_id": "523650-0",
+            "personality": "急著休息，但願意配合",
+            "prop": {
+              "id": "flowers",
+              "name": "花束"
+            },
+            "purpose": "拜訪住在附近的朋友",
+            "reflection": {
+              "accessory": 0,
+              "coat": "776f88",
+              "hair": "302a2a",
+              "prop": "flowers",
+              "skin": "b78e70",
+              "style": 0
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": false,
+            "white_eyes": false
+          },
+          "human": true,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "林子謙",
+          "note": "",
+          "reason": "",
+          "reward_parts": {
+            "apology": 0,
+            "base": 10,
+            "overtime": 0,
+            "total": 10
+          },
+          "supported": true
+        },
+        {
+          "allow": true,
+          "base_damage": 0,
+          "coin_change": 10,
+          "coin_reward": 10,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "我第一次一個人出遠門。"
+            }
+          ],
+          "correct": true,
+          "damage": 0,
+          "delta": 10,
+          "flaws": [],
+          "guest": {
+            "anomaly_delay": 11.0181560516357,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是攝影師，這次來拍攝明日的清晨街景。",
+              "心情": "出門前練了很多次怎麼辦入住，現在還是忘了一半。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 2,
+              "coat": "8c8a65",
+              "hair": "4a352b",
+              "prop": "umbrella",
+              "skin": "b78e70",
+              "style": 0
+            },
+            "bell_onset": 2.41601228713989,
+            "flaws": [],
+            "human": true,
+            "id": "523650-1",
+            "incident": {
+
+            },
+            "intuition_alarm": false,
+            "job": "攝影師",
+            "mirror_missing": false,
+            "name": "林雨晴",
+            "opener": {
+              "followup": "出門前練了很多次怎麼辦入住，現在還是忘了一半。",
+              "id": "normal_04",
+              "text": "我第一次一個人出遠門。",
+              "tone": "normal",
+              "weight_human": 8.0,
+              "weight_mimic": 3.0
+            },
+            "opening": "我第一次一個人出遠門。",
+            "opening_followup": "出門前練了很多次怎麼辦入住，現在還是忘了一半。",
+            "person_id": "523650-1",
+            "personality": "緊張、容易停頓",
+            "prop": {
+              "id": "umbrella",
+              "name": "濕傘"
+            },
+            "purpose": "拍攝明日的清晨街景",
+            "reflection": {
+              "accessory": 2,
+              "coat": "8c8a65",
+              "hair": "4a352b",
+              "prop": "umbrella",
+              "skin": "b78e70",
+              "style": 0
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": false,
+            "white_eyes": false
+          },
+          "human": true,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "林雨晴",
+          "note": "",
+          "reason": "",
+          "reward_parts": {
+            "apology": 0,
+            "base": 10,
+            "overtime": 0,
+            "total": 10
+          },
+          "supported": true
+        },
+        {
+          "allow": false,
+          "base_damage": 0,
+          "coin_change": 10,
+          "coin_reward": 10,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "我的行李箱裡有東西在動，不用管它。"
+            }
+          ],
+          "correct": true,
+          "damage": 0,
+          "delta": 10,
+          "flaws": [
+            "mirror"
+          ],
+          "guest": {
+            "anomaly_delay": 13.5689191818237,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是研究助理，這次來參加明日的學術活動。",
+              "心情": "裡面的發條玩具老是自己鬆開。我一直沒修好。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 0,
+              "coat": "776f88",
+              "hair": "262d33",
+              "prop": "umbrella",
+              "skin": "d7b592",
+              "style": 2
+            },
+            "bell_onset": 3.0643036365509,
+            "flaws": [
+              "mirror"
+            ],
+            "human": false,
+            "id": "523650-2",
+            "incident": {
+              "bias": 0.65,
+              "cue": "tap",
+              "description": "行李附近傳來輕輕的敲擊聲，隨即安靜下來。",
+              "duration": 5.0,
+              "id": "suitcase",
+              "trigger": "desk"
+            },
+            "intuition_alarm": true,
+            "job": "研究助理",
+            "mirror_missing": true,
+            "name": "蘇佩珊",
+            "opener": {
+              "followup": "裡面的發條玩具老是自己鬆開。我一直沒修好。",
+              "id": "eerie_02",
+              "text": "我的行李箱裡有東西在動，不用管它。",
+              "tone": "eerie",
+              "weight_human": 2.0,
+              "weight_mimic": 7.0
+            },
+            "opening": "我的行李箱裡有東西在動，不用管它。",
+            "opening_followup": "裡面的發條玩具老是自己鬆開。我一直沒修好。",
+            "person_id": "523650-2",
+            "personality": "健談、隨和",
+            "prop": {
+              "id": "umbrella",
+              "name": "濕傘"
+            },
+            "purpose": "參加明日的學術活動",
+            "reflection": {
+              "accessory": 0,
+              "coat": "776f88",
+              "hair": "262d33",
+              "prop": "umbrella",
+              "skin": "d7b592",
+              "style": 2
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": false,
+            "white_eyes": false
+          },
+          "human": false,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "蘇佩珊",
+          "note": "",
+          "reason": "mirror",
+          "reward_parts": {
+            "apology": 0,
+            "base": 10,
+            "overtime": 0,
+            "total": 10
+          },
+          "supported": true
+        },
+        {
+          "allow": false,
+          "base_damage": 0,
+          "coin_change": 10,
+          "coin_reward": 10,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "這個娃娃比我還挑床。"
+            }
+          ],
+          "correct": true,
+          "damage": 0,
+          "delta": 10,
+          "flaws": [
+            "shadow",
+            "bell"
+          ],
+          "guest": {
+            "anomaly_delay": 13.362979888916,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是護理師，這次來輪班後休息。",
+              "心情": "它是替朋友保管的。其實挑床的是我。",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 2,
+              "coat": "607c79",
+              "hair": "655347",
+              "prop": "suitcase",
+              "skin": "d7b592",
+              "style": 3
+            },
+            "bell_onset": 2.07862520217896,
+            "flaws": [
+              "bell",
+              "shadow"
+            ],
+            "human": false,
+            "id": "523650-3",
+            "incident": {
+
+            },
+            "intuition_alarm": true,
+            "job": "護理師",
+            "mirror_missing": false,
+            "name": "蘇思澄",
+            "opener": {
+              "followup": "它是替朋友保管的。其實挑床的是我。",
+              "id": "funny_06",
+              "text": "這個娃娃比我還挑床。",
+              "tone": "funny",
+              "weight_human": 4.0,
+              "weight_mimic": 3.0
+            },
+            "opening": "這個娃娃比我還挑床。",
+            "opening_followup": "它是替朋友保管的。其實挑床的是我。",
+            "person_id": "523650-3",
+            "personality": "健談、隨和",
+            "prop": {
+              "id": "suitcase",
+              "name": "行李箱"
+            },
+            "purpose": "輪班後休息",
+            "reflection": {
+              "accessory": 2,
+              "coat": "607c79",
+              "hair": "655347",
+              "prop": "suitcase",
+              "skin": "d7b592",
+              "style": 3
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": true,
+            "white_eyes": true
+          },
+          "human": false,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "蘇思澄",
+          "note": "",
+          "reason": "bell",
+          "reward_parts": {
+            "apology": 0,
+            "base": 10,
+            "overtime": 0,
+            "total": 10
+          },
+          "supported": true
+        },
+        {
+          "allow": false,
+          "base_damage": 0,
+          "coin_change": 10,
+          "coin_reward": 10,
+          "conversation": [
+            {
+              "role": "assistant",
+              "source": "客人開場白",
+              "text": "這是信的最後一頁。阿岑說，請等天亮再替他收好。"
+            }
+          ],
+          "correct": true,
+          "damage": 0,
+          "delta": 10,
+          "flaws": [
+            "mirror",
+            "shadow"
+          ],
+          "guest": {
+            "anomaly_delay": 12.9179792404175,
+            "answers": {
+              "外觀": "鏡子就在旁邊，你可以自己看看。我只想先辦好入住。",
+              "工作": "我是插畫家，這次來拜訪住在附近的朋友。",
+              "心情": "「我沒有消失在 307 裡。我離開旅館，去把那句對不起當面說完。房間留著，決定交給你。不要因為我犯過錯，就把每一次敲門都當成威脅。——阿岑」",
+              "檢查": "你可以使用櫃檯的檢查工具。請讓我知道什麼時候結束。"
+            },
+            "appearance": {
+              "accessory": 0,
+              "coat": "687987",
+              "hair": "a7a19a",
+              "prop": "doll",
+              "skin": "b78e70",
+              "style": 2
+            },
+            "bell_onset": 3.63740396499634,
+            "flaws": [
+              "mirror",
+              "shadow"
+            ],
+            "human": false,
+            "id": "523650-4",
+            "incident": {
+
+            },
+            "intuition_alarm": true,
+            "job": "插畫家",
+            "mirror_missing": false,
+            "name": "程宜蓁",
+            "opener": {
+              "followup": "「我沒有消失在 307 裡。我離開旅館，去把那句對不起當面說完。房間留著，決定交給你。不要因為我犯過錯，就把每一次敲門都當成威脅。——阿岑」",
+              "id": "letter_5",
+              "text": "這是信的最後一頁。阿岑說，請等天亮再替他收好。",
+              "tone": "normal"
+            },
+            "opening": "這是信的最後一頁。阿岑說，請等天亮再替他收好。",
+            "opening_followup": "「我沒有消失在 307 裡。我離開旅館，去把那句對不起當面說完。房間留著，決定交給你。不要因為我犯過錯，就把每一次敲門都當成威脅。——阿岑」",
+            "person_id": "523650-4",
+            "personality": "禮貌、謹慎",
+            "prop": {
+              "id": "doll",
+              "name": "娃娃"
+            },
+            "purpose": "拜訪住在附近的朋友",
+            "reflection": {
+              "accessory": 0,
+              "coat": "8b6374",
+              "hair": "a7a19a",
+              "prop": "doll",
+              "skin": "b78e70",
+              "style": 3
+            },
+            "return_from_night": 0,
+            "returning": false,
+            "shadow_missing": true,
+            "story_id": "letter_5",
+            "white_eyes": false
+          },
+          "human": false,
+          "inspections": {
+
+          },
+          "intuition": "",
+          "name": "程宜蓁",
+          "note": "",
+          "reason": "mirror",
+          "reward_parts": {
+            "apology": 0,
+            "base": 10,
+            "overtime": 0,
+            "total": 10
+          },
+          "supported": true
+        }
+      ],
+      "resulting_traces": [
+        {
+          "cue": "door",
+          "description": "走廊盡頭的房門半開著，裡面沒有聲音。",
+          "id": "ajar_door",
+          "origin_guest_id": "104734-2",
+          "visible_from_night": 2
+        }
+      ],
+      "returnee": {
+
+      },
+      "safety": 100,
+      "score": 50,
+      "seed": 523650,
+      "shop_offers": [],
+      "start_coins": 165,
+      "story_chapter": {
+        "brief": "最後一晚，備用電源恢復。信封還缺最後一頁；讀完它，就能知道阿岑的選擇。",
+        "clue": "阿岑主動離職去尋找被他誤拒的人；五晚的信，是留給接班人的交代。",
+        "followup": "「我沒有消失在 307 裡。我離開旅館，去把那句對不起當面說完。房間留著，決定交給你。不要因為我犯過錯，就把每一次敲門都當成威脅。——阿岑」",
+        "id": "letter_5",
+        "opening": "這是信的最後一頁。阿岑說，請等天亮再替他收好。",
+        "recap": "謎底不是一張真假名單，而是上一位夜班員沒能說出口的道歉。",
+        "title": "寫給接班的人"
+      },
+      "story_clues": [],
+      "traces": [
+        {
+          "cue": "door",
+          "description": "走廊盡頭的房門半開著，裡面沒有聲音。",
+          "id": "ajar_door",
+          "origin_guest_id": "104734-2",
+          "visible_from_night": 2
+        }
+      ],
+      "upgrades": {
+
+      }
+    }
+  ],
+  "opener_definitions": [
+    {
+      "followup": "他只留了一張旅館名片。我想先住下，明天再打聽。",
+      "id": "normal_01",
+      "text": "我來找三天前住在這裡的哥哥。",
+      "tone": "normal",
+      "weight_human": 8.0,
+      "weight_mimic": 3.0
+    },
+    {
+      "followup": "我答應一位朋友，替他看看這座城市的日出。",
+      "id": "normal_02",
+      "text": "請給我一間能看見日出的房間。",
+      "tone": "normal",
+      "weight_human": 8.0,
+      "weight_mimic": 3.0
+    },
+    {
+      "followup": "傘柄上寫著名字。我不想讓借傘的人白等。",
+      "id": "normal_03",
+      "text": "這把傘是借來的，我明天得還。",
+      "tone": "normal",
+      "weight_human": 8.0,
+      "weight_mimic": 3.0
+    },
+    {
+      "followup": "出門前練了很多次怎麼辦入住，現在還是忘了一半。",
+      "id": "normal_04",
+      "text": "我第一次一個人出遠門。",
+      "tone": "normal",
+      "weight_human": 8.0,
+      "weight_mimic": 3.0
+    },
+    {
+      "followup": "明天要上台，我只好今晚重新寫。",
+      "id": "normal_05",
+      "text": "我把演講稿忘在另一件外套裡了。",
+      "tone": "normal",
+      "weight_human": 8.0,
+      "weight_mimic": 3.0
+    },
+    {
+      "followup": "箱子裡沒有多少東西，但拿起來比想像中重。",
+      "id": "normal_06",
+      "text": "今天是我搬離家鄉的第一天。",
+      "tone": "normal",
+      "weight_human": 8.0,
+      "weight_mimic": 3.0
+    },
+    {
+      "followup": "我習慣睡前讀幾頁書，很小的一盞就夠了。",
+      "id": "normal_07",
+      "text": "可以替我留一盞小燈嗎？",
+      "tone": "normal",
+      "weight_human": 8.0,
+      "weight_mimic": 3.0
+    },
+    {
+      "followup": "收信的人等了很久。這次我想把話說清楚。",
+      "id": "normal_08",
+      "text": "我想在天亮之前寫完一封信。",
+      "tone": "normal",
+      "weight_human": 8.0,
+      "weight_mimic": 3.0
+    },
+    {
+      "followup": "我不習慣被陌生人盯著。檢查時我會配合。",
+      "id": "eerie_01",
+      "text": "請不要一直看我的臉。",
+      "tone": "eerie",
+      "weight_human": 2.0,
+      "weight_mimic": 7.0
+    },
+    {
+      "followup": "裡面的發條玩具老是自己鬆開。我一直沒修好。",
+      "id": "eerie_02",
+      "text": "我的行李箱裡有東西在動，不用管它。",
+      "tone": "eerie",
+      "weight_human": 2.0,
+      "weight_mimic": 7.0
+    },
+    {
+      "followup": "可能是我認錯人了。這幾天我睡得很少。",
+      "id": "eerie_03",
+      "text": "你昨天不是見過我嗎？",
+      "tone": "eerie",
+      "weight_human": 2.0,
+      "weight_mimic": 7.0
+    },
+    {
+      "followup": "夢裡接下來發生什麼，我醒來就忘了。",
+      "id": "eerie_04",
+      "text": "我夢過這個櫃檯，連那盞燈都一樣。",
+      "tone": "eerie",
+      "weight_human": 2.0,
+      "weight_mimic": 7.0
+    },
+    {
+      "followup": "每次我停下來，它也停。我想先找個地方坐下。",
+      "id": "eerie_05",
+      "text": "外面的腳步聲，好像一直跟著我。",
+      "tone": "eerie",
+      "weight_human": 2.0,
+      "weight_mimic": 7.0
+    },
+    {
+      "followup": "我還沒準備好見那個人。先讓我安靜一晚。",
+      "id": "eerie_06",
+      "text": "如果有人問起我，先不要回答。",
+      "tone": "eerie",
+      "weight_human": 2.0,
+      "weight_mimic": 7.0
+    },
+    {
+      "followup": "我在門外聽見一小段旋律，進門後就沒了。",
+      "id": "eerie_07",
+      "text": "這間旅館，晚上也會有人唱歌嗎？",
+      "tone": "eerie",
+      "weight_human": 2.0,
+      "weight_mimic": 7.0
+    },
+    {
+      "followup": "今天它又在口袋裡。也許我有兩張，只是忘了。",
+      "id": "eerie_08",
+      "text": "我明明把這張名片丟掉過。",
+      "tone": "eerie",
+      "weight_human": 2.0,
+      "weight_mimic": 7.0
+    },
+    {
+      "followup": "明天要跟朋友和好，我怕一開口又說錯話。",
+      "id": "funny_01",
+      "text": "你們的枕頭可以借我練習道歉嗎？",
+      "tone": "funny",
+      "weight_human": 4.0,
+      "weight_mimic": 3.0
+    },
+    {
+      "followup": "我晚餐只吃了一塊餅乾，現在它開始抗議了。",
+      "id": "funny_02",
+      "text": "有沒有不會聽見自己肚子叫的房間？",
+      "tone": "funny",
+      "weight_human": 4.0,
+      "weight_mimic": 3.0
+    },
+    {
+      "followup": "至少我可以每天換襪子。請別笑太大聲。",
+      "id": "funny_03",
+      "text": "我帶了三雙襪子，卻忘記帶鞋。",
+      "tone": "funny",
+      "weight_human": 4.0,
+      "weight_mimic": 3.0
+    },
+    {
+      "followup": "它今天叫了七次，我一次都沒起來。",
+      "id": "funny_04",
+      "text": "我的鬧鐘比我還需要休假。",
+      "tone": "funny",
+      "weight_human": 4.0,
+      "weight_mimic": 3.0
+    },
+    {
+      "followup": "我朋友說我像一台很有禮貌的拖拉機。",
+      "id": "funny_05",
+      "text": "如果我打呼，請先敲門再投訴。",
+      "tone": "funny",
+      "weight_human": 4.0,
+      "weight_mimic": 3.0
+    },
+    {
+      "followup": "它是替朋友保管的。其實挑床的是我。",
+      "id": "funny_06",
+      "text": "這個娃娃比我還挑床。",
+      "tone": "funny",
+      "weight_human": 4.0,
+      "weight_mimic": 3.0
+    },
+    {
+      "followup": "我出門時很整齊，現在打開就像一場小型災難。",
+      "id": "funny_07",
+      "text": "你們有不需要整理的行李箱嗎？",
+      "tone": "funny",
+      "weight_human": 4.0,
+      "weight_mimic": 3.0
+    },
+    {
+      "followup": "我們談判了半小時，最後我把帳篷讓給牠們。",
+      "id": "funny_08",
+      "text": "我本來想露營，蚊子不同意。",
+      "tone": "funny",
+      "weight_human": 4.0,
+      "weight_mimic": 3.0
+    }
+  ],
+  "phase": "ending",
+  "purchases": [],
+  "seed": 5,
+  "story_definitions": {
+    "chapters": [
+      {
+        "brief": "上一位夜班員阿岑三天沒來。抽屜只剩一個寫著「307」的空信封。今晚留意提到信封的客人。",
+        "clue": "半張信封的收件人不是住客，而是「下一位夜班員」。",
+        "followup": "信封上寫著「給下一個坐在櫃檯後面的人」。寄件人那一欄被撕掉了。你知道阿岑是誰嗎？",
+        "id": "letter_1",
+        "opening": "有人託我把半張信封交給夜班員。上面只有「307」。",
+        "recap": "信不是寄給 307 號房的客人。它在等接手這份工作的人。",
+        "title": "未署名的信"
+      },
+      {
+        "brief": "昨夜的信封指向你。今晚停電，307 門縫卻透著微光；有人認得阿岑留下的字跡。",
+        "clue": "阿岑承認自己曾因害怕而拒絕所有客人；307 保存著那晚的紙條。",
+        "followup": "我替他修過桌燈。他在紙背寫過：「害怕不是證據。可我那晚，把所有人都趕走了。」那張紙也是從 307 拿出來的。",
+        "id": "letter_2",
+        "opening": "這是阿岑的字。我記得他總把「確定」兩個字寫得很重。",
+        "recap": "阿岑留下的不是偽人名單，而是一個不敢承認的錯誤。",
+        "title": "熄燈之後"
+      },
+      {
+        "brief": "客滿的夜裡，307 仍沒有安排入住。信封的另一半，可能就在今晚客人手上。",
+        "clue": "307 是阿岑想留給誤拒住客的房間。他曾離開櫃檯去找那個人。",
+        "followup": "兩半拼起來是「307，留給那個被我趕出去的人」。我當時在雨裡看見阿岑拿著傘找人；回來時，他手上只剩一把空傘。",
+        "id": "letter_3",
+        "opening": "我撿到另一半信封。你這裡是不是也有一張？",
+        "recap": "那扇門一直空著，不是因為不能住，而是阿岑在等一個人回來。",
+        "title": "沒有住客的房間"
+      },
+      {
+        "brief": "走廊的腳步更密了。你已知道阿岑為何留下空房，卻還不知道他去了哪裡。",
+        "clue": "阿岑交回鑰匙，請下一位夜班員重新看待回來的人；補救不能取代檢查。",
+        "followup": "他說：「別為了證明昨天沒錯，連今天也不肯看清楚。」他把 307 的鑰匙放回櫃檯，沒有說自己會回來。",
+        "id": "letter_4",
+        "opening": "阿岑請我帶一句話：如果那個人再敲門，請讓他重新檢查。",
+        "recap": "你可以給人第二次機會，但不必省略任何一條守則。",
+        "title": "第二次敲門"
+      },
+      {
+        "brief": "最後一晚，備用電源恢復。信封還缺最後一頁；讀完它，就能知道阿岑的選擇。",
+        "clue": "阿岑主動離職去尋找被他誤拒的人；五晚的信，是留給接班人的交代。",
+        "followup": "「我沒有消失在 307 裡。我離開旅館，去把那句對不起當面說完。房間留著，決定交給你。不要因為我犯過錯，就把每一次敲門都當成威脅。——阿岑」",
+        "id": "letter_5",
+        "opening": "這是信的最後一頁。阿岑說，請等天亮再替他收好。",
+        "recap": "謎底不是一張真假名單，而是上一位夜班員沒能說出口的道歉。",
+        "title": "寫給接班的人"
+      }
+    ],
+    "ending_complete": "你把五段話放回信封，終於知道阿岑為何離開。307 的窗在晨光裡亮了起來。接下來留下什麼，取決於你這五晚的決定。",
+    "ending_incomplete": "信還沒有拼完。阿岑留下的故事有些空白；你把找到的片段收好，和這五晚的審查紀錄放在一起。",
+    "outcomes": {
+      "安靜的遺憾": "旅館沒有混入偽人，但仍有人在門外等過一整夜。你在信封後，補上了自己的道歉。",
+      "平安天亮": "你沒有把恐懼當成證據。天亮時，307 的鑰匙仍安穩地放在櫃檯上。",
+      "有人留在旅館裡": "你收起信時，307 傳來一次敲門聲。這次，聲音來自門的裡面。"
+    },
+    "title": "307 號房的未寄出信件"
+  },
+  "story_journal": [],
+  "upgrade_definitions": [
+    {
+      "description": "每晚能量 +1，最多三級。",
+      "effect_target": "energy_bonus",
+      "effect_type": "add",
+      "effect_value": 1.0,
+      "id": "battery",
+      "max_stacks": 3.0,
+      "name": "大電池",
+      "price": 15.0
+    },
+    {
+      "description": "鏡面直接顯示倒影，不消耗能量。",
+      "effect_target": "mirror_auto",
+      "effect_type": "set",
+      "effect_value": true,
+      "id": "wide_mirror",
+      "max_stacks": 1.0,
+      "name": "廣角鏡",
+      "price": 40.0
+    },
+    {
+      "description": "執行檢查燈不消耗能量。",
+      "effect_target": "shadow_cost",
+      "effect_type": "set",
+      "effect_value": 0.0,
+      "id": "bulb",
+      "max_stacks": 1.0,
+      "name": "強力燈泡",
+      "price": 40.0
+    },
+    {
+      "description": "延遲反應的觀察窗口由六秒延長至十秒；回看只保留實際觀察。",
+      "effect_target": "bell_duration",
+      "effect_type": "add",
+      "effect_value": 4.0,
+      "id": "silent_bell",
+      "max_stacks": 1.0,
+      "name": "靜音鈴",
+      "price": 10.0
+    },
+    {
+      "description": "每晚一次，耗 1 能量。約 15% 誤報或漏報，兩種提示都不是證據。",
+      "effect_target": "intuition_uses",
+      "effect_type": "add",
+      "effect_value": 1.0,
+      "id": "intuition",
+      "max_stacks": 1.0,
+      "name": "直覺",
+      "price": 50.0
+    },
+    {
+      "description": "安全損失減半。前晚安全低於 50 時，下晚能量會減 1。",
+      "effect_target": "damage_multiplier",
+      "effect_type": "multiply",
+      "effect_value": 0.5,
+      "id": "fuse",
+      "max_stacks": 1.0,
+      "name": "保險絲",
+      "price": 20.0
+    },
+    {
+      "description": "判對且依據成立時額外獲得 3 金幣。",
+      "effect_target": "correct_bonus",
+      "effect_type": "add",
+      "effect_value": 3.0,
+      "id": "overtime",
+      "max_stacks": 1.0,
+      "name": "加班費",
+      "price": 25.0
+    }
+  ],
+  "upgrades": {
+
+  },
+  "version": "0.6.0"
+}

@@ -1,0 +1,14 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M4
+
+CAPTURE 22_story_briefing
+CAPTURE 23_clear_desk
+CAPTURE 24_story_dialogue
+CAPTURE 25_story_clue
+CAPTURE 26_story_final_summary
+CAPTURE 27_story_resolution
+CAPTURE 28_bell_before_reaction
+CAPTURE 29_bell_during_reaction
+CAPTURE 30_bell_review_only
+CAPTURE 31_observation_record
+PASS: five collected chapters, final story resolution, new desk layout and delayed bell/review screenshots from generated seed 4.
